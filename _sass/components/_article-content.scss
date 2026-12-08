@@ -74,6 +74,7 @@
   }
   code {
     padding: map-get($spacers, 1) map-get($spacers, 2);
+    font-size: .9em;
     background-color: $text-background-color;
     border-radius: map-get($base, border-radius);
     span {
@@ -83,8 +84,12 @@
   }
   pre {
     @include overflow(auto);
+    font-size: 14px;
+    line-height: 1.6;
     & > code {
       padding: 0;
+      font-size: inherit;
+      line-height: inherit;
       word-wrap: normal;
       background-color: transparent;
       &.language-mermaid, &.language-chart {
@@ -100,7 +105,7 @@
   }
   .highlighter-rouge > .highlight, figure.highlight {
     & > pre {
-      padding: map-get($spacers, 3) 0 map-get($spacers, 3) map-get($spacers, 3);
+      padding: 14px 16px 16px;
       margin: 0;
       background-color: $text-background-color;
       border-radius: map-get($base, border-radius);
@@ -109,7 +114,7 @@
       }
     }
   }
-  figure.highlight {
+  figure.highlight:not(.article-code) {
     &::before {
       display: block;
       padding: map-get($spacers, 2) map-get($spacers, 3) map-get($spacers, 2) 0;
@@ -126,43 +131,25 @@
       padding-top: 0;
       border-top-left-radius: 0;
       border-top-right-radius: 0;
-      & > code {
-        & > .rouge-table {
-          width: auto;
-          margin: 0 0 #{- map-get($spacers, 3)} #{- map-get($spacers, 3)};
-          tbody, tr, td {
-            padding-top: 0;
-            padding-bottom: 0;
-            border: none;
-          }
-          & > tbody {
-            @include flexbox;
-            & > tr {
-              width: 100%;
-              @include flexbox;
-              & > .code {
-                padding: 0 0 map-get($spacers, 3) map-get($spacers, 2);
-                @include overflow(auto);
-              }
-            }
-          }
-          tbody td {
-            &.gl {
-              padding-left: map-get($spacers, 3);
-            }
-            & > pre {
-              display: block;
-              margin: 0;
-              border-radius: 0;
-              @include overflow(auto);
-              &.lineno {
-                color: $text-color-l;
-                @include user-select(none);
-              }
-            }
-          }
-        }
-      }
+    }
+  }
+  pre .rouge-table {
+    display: table;
+    width: auto;
+    margin: 0;
+    td {
+      padding: 0;
+      vertical-align: top;
+      border: 0;
+    }
+    .gl {
+      padding-right: 1em;
+      text-align: right;
+      user-select: none;
+    }
+    pre {
+      margin: 0;
+      overflow: visible;
     }
   }
   ul, ol {

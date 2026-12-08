@@ -120,14 +120,14 @@ got영역의 주소를 보면 0x08049618임을 확인 할 수 있다.
 
 
 
-```assembly
+```console
 (gdb) x/8wx 0x8049618
 0x8049618 <_GLOBAL_OFFSET_TABLE_>:	0x0804954c	0x007194f8	0x0070e9e0	0x00730d50
 ```
 
 해당 주소를 보면 0x0804954c를 가리키고 있다.
 
-```assembly
+```console
 (gdb) x/x 0x0804954c
 0x804954c <_DYNAMIC>:	0x00000001
 ```
@@ -191,7 +191,7 @@ execl()의 주소는 0x7a5720이다. 여기서 생각해야 할 점은 우리는
 
 
 
-```assembly
+```console
 (gdb) x/16i 0x7a5720
 0x7a5720 <execl>:	push   %ebp
 0x7a5721 <execl+1>:	mov    %esp,%ebp

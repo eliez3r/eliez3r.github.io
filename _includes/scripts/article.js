@@ -1,6 +1,6 @@
 (function () {
   var article = document.querySelector('.layout--article .article__content');
-  article.querySelectorAll('.highlight').forEach(function (block) {
+  article.querySelectorAll('figure.highlight').forEach(function (block) {
     var code = block.querySelector('code[data-lang]');
     if (code) block.dataset.lang = code.dataset.lang;
   });

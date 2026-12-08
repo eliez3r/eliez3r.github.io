@@ -196,6 +196,36 @@ def check_filters(page, base):
     expect(page.locator(".article-return")).to_have_attribute("href", "/archive.html?category=study")
 
 
+def check_code_blocks(page, base):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base + "/archive.html")
+    page.locator(".js-result a").filter(has_text="cURL").first.click()
+    blocks = page.locator("[itemprop=articleBody] .article-code")
+    expect(blocks.filter(has=page.locator(".article-code__language", has_text="Shell")).first).to_be_visible()
+    index = blocks.evaluate_all("""blocks => blocks.findIndex(block => {
+      const pre = block.querySelector('pre');
+      return pre.scrollWidth > pre.clientWidth + 1;
+    })""")
+    assert index >= 0, "Expected a wide code example on mobile"
+    block = blocks.nth(index)
+    source = block.locator("pre code").text_content()
+    wrap = block.get_by_role("button", name="줄바꿈")
+    wrap.click()
+    expect(wrap).to_have_attribute("aria-pressed", "true")
+    assert block.locator("pre").evaluate("pre => pre.scrollWidth <= pre.clientWidth + 1")
+    expect(page.locator('[data-code-wrap][aria-pressed="true"]')).to_have_count(1)
+
+    # Capture the exact clipboard payload without writing to the host clipboard.
+    page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async text => { window.copiedCode = text; }}
+    })""")
+    block.get_by_role("button", name="코드 복사").click()
+    expect(block.get_by_role("status")).to_have_text("복사됨")
+    assert page.evaluate("window.copiedCode") == source
+    wrap.click()
+    expect(wrap).to_have_attribute("aria-pressed", "false")
+
+
 def check_mobile_layout(page, base):
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(base + "/")
@@ -240,6 +270,7 @@ def run(directory):
             check_filters(page, base)
             check_article(page, base)
             check_mobile_layout(page, base)
+            check_code_blocks(page, base)
             assert not errors, errors
         server.shutdown()
     print("Pagination, loading state, archive history, series navigation, TOCs and search passed.")

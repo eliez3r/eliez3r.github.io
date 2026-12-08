@@ -1,0 +1,68 @@
+.article__content .article-code {
+  margin: map-get($spacers, 3) 0;
+  overflow: hidden;
+  color: $highlight-foreground;
+  background: $highlight-background;
+  border: 1px solid mix($highlight-foreground, $highlight-background, 17%);
+  border-radius: 8px;
+
+  > pre, > .highlight > pre {
+    display: block;
+    padding: 14px 16px 16px;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .article-code__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    color: $highlight-foreground;
+    background: mix($highlight-blue, $highlight-background, 8%);
+    border-bottom: 1px solid mix($highlight-foreground, $highlight-background, 17%);
+    font: 600 13px/1.4 system-ui, sans-serif;
+  }
+  .article-code__language {
+    margin-right: auto;
+    overflow-wrap: anywhere;
+  }
+  button {
+    min-height: 32px;
+    padding: 3px 9px;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: 1px solid mix($highlight-foreground, $highlight-background, 30%);
+    border-radius: 5px;
+    cursor: pointer;
+    &:hover, &[aria-pressed="true"] {
+      background: mix($highlight-blue, $highlight-background, 21%);
+      border-color: $highlight-blue;
+    }
+    &:focus-visible {
+      outline: 2px solid $highlight-blue;
+      outline-offset: 2px;
+    }
+    @media (pointer: coarse) { min-height: 44px; }
+  }
+  &.article-code--wrapped {
+    pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
+    // A single Rouge gutter cannot follow individual source lines as they wrap.
+    .rouge-table .gl { display: none; }
+    .rouge-table { width: 100%; table-layout: fixed; }
+  }
+
+  @media print {
+    overflow: visible;
+    color: #202020;
+    background: white;
+    border-color: #aaa;
+    .article-code__toolbar { color: #202020; background: white; border-color: #aaa; }
+    button { display: none; }
+    pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre, pre span { color: #202020; background-color: transparent !important; }
+    .rouge-table .gl { display: none; }
+  }
+}

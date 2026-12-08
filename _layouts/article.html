@@ -33,4 +33,16 @@ type: article
 <script>
   {%- include scripts/article.js -%}
 </script>
-{% if page.collection == 'posts' %}<script defer src="{{ '/assets/js/archive-return.js' | relative_url }}"></script>{% endif %}
+{% if page.collection == 'posts' %}
+  {% if content contains '<pre' %}
+    <template id="article-code-toolbar">
+      <div class="article-code__toolbar">
+        <span class="article-code__language"></span>
+        <button type="button" data-code-wrap aria-pressed="false">줄바꿈</button>
+        <button type="button" data-code-copy aria-label="코드 복사"><span role="status">복사</span></button>
+      </div>
+    </template>
+    <script defer src="{{ '/assets/js/article-code.js' | relative_url }}"></script>
+  {% endif %}
+  <script defer src="{{ '/assets/js/archive-return.js' | relative_url }}"></script>
+{% endif %}
