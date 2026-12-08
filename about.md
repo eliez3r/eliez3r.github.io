@@ -8,7 +8,7 @@ modify_date: 2024-04-19
 > 사랑하는 두 여자를 모시고 살고 있습니다.
 <div class="item">
   <div class="item__image">
-    <img class="image image--md" src="https://eliez3r.synology.me/assets/profile/me_2021.jpeg"/>
+    <img class="image image--md" src="{{ '/assets/img/profile-408.webp' | relative_url }}" width="408" height="408" alt="eli_ez3r 프로필 사진"/>
   </div>
   <div class="item__content">
     <div class="item__header">
@@ -32,8 +32,15 @@ modify_date: 2024-04-19
 ------
 
 ## Project
+
 - **IoT Hub Exploitation and Countermeasure**, BoB Project
 - **키움증권(KIWOOM Securities)**, Web/App/HTS Penetration testing
+- **Astron Cloud Platform Security Guide**,  Making Cloud Platform Security Guide
+- **마린웍스(Marineworks)**, Smartship Managerment System Penetration testing
+
+<details class="project-history" markdown="1">
+<summary>프로젝트 더 보기</summary>
+
 - **EBS**, Malicious mail training
 - **페이코(NHN PAYCO)**, App Penetration testing
 - **오케이코인(OKCoin Korea)**, Web Penetration testing
@@ -52,7 +59,6 @@ modify_date: 2024-04-19
 - **티머니(Tmoney)**, Web/App Penetration testing
 - **지니뮤직(Genie Music)**, PC Player Penetration testing
 - **게임빌(GAMEVIL)**, App Penetration testing
-- **마린웍스(Marineworks)**, Smartship Managerment System Penetration testing
 - **백패커(Idus, Backpackr)**, Malicious mail training
 - **EBS**, Malicious mail training
 - **한컴(Hancom Inc)**, Web/App Penetration testing, Malicious mail training
@@ -76,7 +82,6 @@ modify_date: 2024-04-19
 - **한국마사회 Let's Run**,  VPN Service Scenario Penetration testing
 - **선데이토즈(SundayToz)**,  Web/App Penetration testing
 - **고려대학교 CMS (Korea University)**,  Web Penetration testing
-- **Astron Cloud Platform Security Guide**,  Making Cloud Platform Security Guide
 - **위버스컴퍼니(WEVERSE COMPANY)**,  Web/App Penetration testing
 - **디엔에이브로(DNABRO)**,  Web Penetration testing
 - **SK하이닉스(Sk Hynix)**,  Scenario Penetration testing
@@ -98,6 +103,8 @@ modify_date: 2024-04-19
 - **다올투자증권(DAOL Investment&Securities)**, WEB/MTS/HTS Penetration testing
 - **천재교과서(CHUNJAETEXTBOOK)**, WEB Penetration testing
 - **신한DS(Shinhan DS)**, Web/App/CS Penetration testing
+
+</details>
 
 ------
 

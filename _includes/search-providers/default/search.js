@@ -11,6 +11,10 @@
   var aliases = new Map(Object.entries({{ site.data.tag_aliases | jsonify }}));
   var opener, entries, selected, loading = false;
 
+  function normalize(value) {
+    return value.normalize('NFKC').toLowerCase().trim();
+  }
+
   function select(index) {
     if (selected) selected.removeAttribute('aria-current');
     selected = results.children[index] && results.children[index].firstChild;
@@ -18,7 +22,7 @@
   }
 
   function render() {
-    var query = input.value.trim().toLowerCase();
+    var query = normalize(input.value);
     results.textContent = '';
     selected = null;
     clear.hidden = !input.value;
@@ -28,10 +32,17 @@
       status.textContent = query ? (loading ? '검색 목록을 불러오는 중입니다.' : '검색 목록을 불러올 수 없습니다. 다시 열어 주세요.') : '';
       return;
     }
+    var compact = query.replace(/\s+/g, '');
+    var words = query.split(/[\s·.,/]+/).filter(Boolean);
     var titles = [], topics = [];
     entries.forEach(function (entry) {
-      if (entry.title.toLowerCase().includes(query)) {
-        titles.push({entry: entry});
+      var title = normalize(entry.title);
+      var compactTitle = title.replace(/\s+/g, '');
+      var rank = [title === query, title.startsWith(query), title.includes(query),
+        compactTitle.startsWith(compact), compactTitle.includes(compact),
+        words.length > 1 && words.every(word => title.includes(word))].indexOf(true);
+      if (rank !== -1) {
+        titles.push({entry: entry, rank: rank});
         return;
       }
       var tag = (entry.tags || []).find(function (t) { return t.toLowerCase().includes(query); });
@@ -49,7 +60,7 @@
       seriesLink.textContent = exact.dataset.seriesTitle + ' 시리즈 ' + exact.dataset.count + '편 보기';
       fragment.appendChild(document.createElement('li')).appendChild(seriesLink);
     }
-    titles.concat(topics).forEach(function (match) {
+    titles.sort((a, b) => a.rank - b.rank).concat(topics).forEach(function (match) {
       var link = document.createElement('a');
       link.textContent = match.entry.title;
       link.href = match.entry.url;

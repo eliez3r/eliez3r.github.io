@@ -21,7 +21,7 @@ date: 2019-10-16 00:00:00 +0900
 
 <div class="item">
   <div class="item__image">
-    <img class="image image--lg" src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571364796122.png"/>
+    <img class="image image--lg" src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571364796122.png" alt="main 함수 시작에서 저장과 프레임 설정 명령을 강조한 화면"/>
   </div>
   <div class="item__content">
     <div class="item__header">
@@ -124,7 +124,10 @@ ebp의 값은 `0xbffffd18`의 값을 가지고있다. 이 값은 앞서 말한�
 
 그리고 나서 현재 main함수의 스택 프레임을 설정하기 위해 `mov esp, ebp` 명령어를 수행한다. 스택을 그림으로 표현하면 다음과 같다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571371679806.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571371679806.png" width="600" alt="main 프레임의 기준 위치를 가리키는 EBP와 ESP">
+  <figcaption>main의 프롤로그 직후, 두 레지스터가 같은 위치를 가리킨다.</figcaption>
+</figure>
 
 이렇게 함수 프롤로그를 통하여 main함수의 스택 프레임이 생성된다. 
 
@@ -168,7 +171,10 @@ printf함수가 호출되고 나면 `add esp, 4` 명령어를 통해 printf함�
 
 현재까지 스택의 상태를 살펴보면 다음과 같다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571373529487.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571373529487.png" width="600" alt="main의 지역 변수 공간과 두 스택 레지스터의 위치">
+  <figcaption>지역 변수 공간을 확보한 뒤에도 EBP는 프레임의 기준 위치에 남는다.</figcaption>
+</figure>
 
 이제 func 함수를 호출한다. 
 
@@ -188,11 +194,17 @@ Dump of assembler code for function func:
 
 func함수도 마찬가지로 함수 프롤로그를 통해 ebp를 저장한다. 이때 ebp는 caller의 ebp, 즉 main함수의 ebp값이 저장된다. (func의 RET값은 main함수에서 func를 호출하고 다음 주소가 들어가게 된다.)
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571373928369.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571373928369.png" width="600" alt="main 위에 func의 프레임이 추가된 스택">
+  <figcaption>func의 프롤로그에서 호출자 main의 프레임 포인터를 보관한다.</figcaption>
+</figure>
 
 그리고 str1배열의 10byte 공간을 할당하는데 32bit체제에서는 4byte(32bit) 배수로 공간을 할당하므로 12byte의 공간을 할당하는 것을 볼 수 있다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374299559.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374299559.png" width="600" alt="서로 다른 두 색으로 표시한 main과 func의 프레임">
+  <figcaption>func의 지역 변수 공간은 저장된 프레임 포인터 위쪽에 표시돼 있다.</figcaption>
+</figure>
 
 -----
 
@@ -208,7 +220,7 @@ func함수도 마찬가지로 함수 프롤로그를 통해 ebp를 저장한다.
 
 <div class="item">
   <div class="item__image">
-    <img class="image image--lg" src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571364796123.png"/>
+    <img class="image image--lg" src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571364796123.png" alt="main 함수 끝의 leave와 ret 명령을 강조한 화면"/>
   </div>
   <div class="item__content">
     <div class="item__header">
@@ -244,21 +256,33 @@ Dump of assembler code for function func:
 
 현재 스택의 모습은 다음과 같다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374299559.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374299559.png" width="600" alt="서로 다른 두 색으로 표시한 main과 func의 프레임">
+  <figcaption>func의 지역 변수 공간은 저장된 프레임 포인터 위쪽에 표시돼 있다.</figcaption>
+</figure>
 
 이상태에서 `mov esp, ebp`명령이 수행되면
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374563968.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374563968.png" width="600" alt="func의 프레임 기준점에서 겹친 EBP와 ESP 화살표">
+  <figcaption>에필로그에서 ESP가 현재 프레임의 기준 위치로 돌아온다.</figcaption>
+</figure>
 
 esp값이 ebp를 가리키게 된다. 그리고 `pop ebp` 명령을 수행하면, 현재 가리키고 있는 esp의 값을 ebp로 넣고 esp값이 4증가한다. 그러면 ebp값은 caller(main함수)의 ebp 값이 들어간다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374657748.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374657748.png" width="600" alt="호출자 프레임으로 돌아간 EBP와 반환 위치를 가리키는 ESP">
+  <figcaption>저장했던 프레임 포인터를 꺼낸 뒤 EBP는 다시 main을 가리킨다.</figcaption>
+</figure>
 
 이제 `ret` 명령에 의해 `pop eip`, `jmp eip`를 수행하게 된다.
 
 `pop eip` 명령에 의해 esp가 가리키고 있는 값이 eip로 들어가고 esp는 4증가 한다.
 
-<img src="http://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374760558.png" width="600px">
+<figure class="post-figure">
+  <img src="https://eliez3r.synology.me/assets/blog/study/system/Stack Frame/1571374760558.png" width="600" alt="func에서 복귀한 뒤 main 프레임에 남은 레지스터 위치">
+  <figcaption>함수 호출이 끝나면서 제어가 main의 다음 명령으로 돌아간다.</figcaption>
+</figure>
 
 그리고 eip의 값으로 점프하게 되는데 해당 eip주소 (0x08048400)의 값은 main함수에서 func함수를 호출한 다음의 주소가 된다.
 

@@ -15,7 +15,7 @@
   {%- assign _image_extension = _share_image | split: '?' | first | split: '.' | last | downcase -%}
   {%- if _share_image == blank or _image_extension == 'svg' -%}
     {%- assign _share_image = site.author.avatar -%}
-    {%- for series in site.data.home_series -%}
+    {%- for series in site.data.series -%}
       {%- if page.tags contains series.tag -%}
         {%- assign _share_image = '/assets/img/home/' | append: series.icon | append: '.webp' -%}
         {%- break -%}

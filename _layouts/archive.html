@@ -39,7 +39,7 @@ titles:
     </div>
     {% include tags.html %}
     <div class="archive-selection">
-      {% for series in site.data.home_series %}
+      {% for series in site.data.series %}
         <img hidden data-series-tag="{{ series.tag | escape }}" data-series-icon="{{ series.icon }}" data-series-title="{{ series.title | escape }}" src="{{ '/assets/img/home/' | append: series.icon | append: '.webp' | relative_url }}" width="60" height="60" alt="">
       {% endfor %}
       <p role="status">전체 글 · {{ site.posts.size }}편</p>

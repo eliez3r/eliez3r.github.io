@@ -37,7 +37,8 @@ title: 홈
     <section class="home-series home-inner" id="series" aria-labelledby="series-title">
       <h2 id="series-title">시리즈 둘러보기</h2>
       <div class="series-grid">
-        {% for series in site.data.home_series %}
+        {% for series in site.data.series %}
+          {% if series.home == false %}{% continue %}{% endif %}
           {% assign entries = site.tags[series.tag] %}
           {% if entries.size > 0 %}
             <a class="series-card series-{{ series.icon }}" href="{{ archive_path }}?tag={{ series.tag | url_encode }}">
@@ -67,11 +68,27 @@ title: 홈
         {% if page_number == 1 %}<h2 id="recent-title">최근 글</h2>{% else %}<h1 id="recent-title">글 목록 · {{ page_number }}쪽</h1>{% endif %}
         <a href="{{ archive_path }}">전체 보기 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="post-grid">
-        {% for post in recent_posts %}
-          {% include home-post.html post=post featured=forloop.first %}
-        {% endfor %}
-      </div>
+      {% if page_number == 1 %}
+        <div class="post-grid">
+          {% for post in recent_posts %}
+            {% include home-post.html post=post featured=forloop.first %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <ul class="post-index">
+          {% for post in recent_posts %}
+            <li><a href="{{ post.url | relative_url }}">
+              {% if post.series_navigation %}
+                <img src="{{ '/assets/img/home/' | append: post.series_navigation.icon | append: '.webp' | relative_url }}" alt="" width="32" height="32">
+              {% else %}
+                <span class="post-index__mark" aria-hidden="true">&gt;_</span>
+              {% endif %}
+              <strong>{{ post.title | escape }}</strong>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | korean_date: '%Y.%m.%d' }}</time>
+            </a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       {% include paginator.html %}
     </div>
   </section>

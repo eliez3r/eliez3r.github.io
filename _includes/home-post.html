@@ -2,7 +2,7 @@
 {% assign cover = entry.cover | default: entry.article_header.image.src %}
 {% assign tint = 'slate' %}
 {% assign icon = nil %}
-{% for series in site.data.home_series %}
+{% for series in site.data.series %}
   {% if entry.tags contains series.tag %}
     {% assign icon = series.icon %}
     {% assign tint = series.icon %}

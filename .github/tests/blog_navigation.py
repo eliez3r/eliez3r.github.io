@@ -73,6 +73,7 @@ def check_navigation(page, base):
     expect(page.locator(".page-loader")).to_be_hidden()
     assert loading, "The pagination link did not display its loading state"
     assert not page.locator(".home-masthead img").count()
+    expect(page.locator(".post-index li").first).to_be_visible()
     page.go_back()
     expect(page.locator(".page-loader")).to_be_hidden()
 
@@ -115,7 +116,10 @@ def check_article(page, base):
 
     page.keyboard.press("/")
     dialog = page.get_by_role("dialog")
-    expect(dialog.locator(".search-series a")).to_have_count(4)
+    expect(dialog.locator(".search-series a")).to_have_count(5)
+    for query, title in [("스택프레임", "스택 프레임"), ("PLT GOT", "PLT와 GOT")]:
+        dialog.get_by_role("searchbox").fill(query)
+        expect(dialog.locator(".post-search__results a").first).to_contain_text(title)
     series_count = dialog.locator('[data-series-title="webhacking.kr"]').get_attribute("data-count")
     dialog.get_by_role("searchbox").fill("webhacking.kr")
     expect(dialog.locator(".post-search__results a").first).to_have_text(f"webhacking.kr 시리즈 {series_count}편 보기")
@@ -189,6 +193,10 @@ def check_filters(page, base):
         expect(status).to_have_text(f"Study / PLT · {sum('plt' in tags for tags in study)}편")
     page.goto(base + "/archive.html?tag=LOB")
     page.locator('.site-nav [data-nav-category="study"]').click()
+    expect(status).to_have_text(study_label)
+    assert parse_qs(urlsplit(page.url).query) == {"category": ["study"]}
+    page.go_back()
+    page.locator('[data-category="study"]').click()
     expect(status).to_have_text("Study / LOB · 0편")
     page.get_by_role("button", name="전체 분류에서 보기").click()
     expect(status).to_have_text(f"LOB · {sum('lob' in tags for _, tags in rows)}편")
@@ -260,6 +268,58 @@ def check_mobile_layout(page, base):
     page.keyboard.press("Escape")
     expect(page.locator(".archive-picker-open")).to_be_focused()
 
+def check_reading_design(page, base):
+    page.goto(base + "/")
+    expect(page.locator(".series-card")).to_have_count(4)
+    page.goto(base + "/archive.html?tag=Fedora+Catle+3")
+    rows = page.locator(".archive-series-list li:visible")
+    expect(rows).to_have_count(6)
+    expect(rows.first).to_contain_text("Readme")
+    expect(rows.last).to_contain_text("Level5")
+    rows.first.get_by_role("link").click()
+    expect(page.locator(".post-cover__series")).to_have_text("FC3 · 1/6")
+    page.locator(".article__section-navigator .next a").click()
+    expect(page.locator(".post-cover__series")).to_have_text("FC3 · 2/6")
+
+    page.goto(base + "/about.html")
+    assert 1 <= page.locator("#project + ul li").count() <= 5
+    page.locator(".project-history summary").click()
+    expect(page.locator(".project-history li").first).to_be_visible()
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base + "/")
+    # Exercise the viewer even when the external article image host is offline.
+    sample = page.request.get(base + "/assets/img/home/workbench.webp").body()
+    page.route("**/arm/pipeline/1.png", lambda route: route.fulfill(content_type="image/webp", body=sample))
+    page.locator(".home-reading a").filter(has_text="ARM").click()
+    zoom = page.locator(".post-figure .post-image-zoom")
+    picture = page.locator(".post-figure img")
+    picture.scroll_into_view_if_needed()
+    expect(zoom).to_be_visible()
+    page.mouse.move(0, 0)
+    expect(zoom).to_have_css("opacity", "0")
+    picture.hover()
+    expect(zoom).to_have_css("opacity", "1")
+    image_box = picture.bounding_box()
+    assert zoom.bounding_box()["y"] >= image_box["y"] + image_box["height"] - 1
+    page.mouse.move(0, 0)
+    zoom.focus()
+    expect(zoom).to_have_css("opacity", "1")
+    position = page.evaluate("scrollY")
+    zoom.press("Enter")
+    viewer = page.get_by_role("dialog", name="이미지 확대")
+    expect(viewer).to_be_visible()
+    stage = viewer.locator(".post-image-stage")
+    assert stage.evaluate("el => el.scrollWidth > el.clientWidth")
+    viewer.get_by_role("button", name="화면에 맞추기").click()
+    assert stage.evaluate("el => el.scrollWidth === el.clientWidth")
+    page.keyboard.press("Escape")
+    expect(viewer).to_be_hidden()
+    expect(zoom).to_be_focused()
+    assert abs(page.evaluate("scrollY") - position) < 2
+    page.unroute("**/arm/pipeline/1.png")
+
+
 def run(directory):
     handler = functools.partial(StaticSite, directory=str(directory))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
@@ -278,9 +338,10 @@ def run(directory):
             check_article(page, base)
             check_mobile_layout(page, base)
             check_code_blocks(page, base)
+            check_reading_design(page, base)
             assert not errors, errors
         server.shutdown()
-    print("Pagination, loading state, archive history, series navigation, TOCs, search and code blocks passed.")
+    print("Navigation, series, search, article code and images, and project history passed.")
 
 
 if __name__ == "__main__":

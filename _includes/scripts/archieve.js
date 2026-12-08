@@ -50,7 +50,6 @@
       const key = link.dataset.navCategory;
       if (key === category) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-      link.href = filterURL(key, key ? tag : '');
     });
 
     const badge = badges.get(tag);
@@ -166,7 +165,7 @@
   menu.forEach(link => link.addEventListener('click', event => {
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    change(link.dataset.navCategory, link.dataset.navCategory ? tag : '');
+    change(link.dataset.navCategory, '');
     buttons.find(b => b.dataset.category === category).focus();
   }));
   function clearTag() { change(category, ''); opener.focus({preventScroll: true}); }

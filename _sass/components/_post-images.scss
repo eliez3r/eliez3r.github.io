@@ -1,0 +1,51 @@
+.post-body img:not(.emoji):not(.circle):not(.lightbox-ignore) {
+  box-sizing: border-box; padding: 3px; border: 1px solid #cdd4df; border-radius: 10px;
+  background: #fff; box-shadow: 0 2px 8px rgba(30, 42, 62, .08);
+}
+.post-body figure.post-figure { margin: 1.5rem 0; }
+.post-body .post-figure figcaption, .post-image-caption {
+  margin: .55rem 0 0; color: #4b586a; font-size: .88rem; line-height: 1.55;
+}
+.post-image-frame {
+  display: inline-grid; grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 100%; vertical-align: middle;
+  > img, > picture { display: block; grid-area: 1 / 1 / 2 / -1; }
+  > figcaption { grid-area: 2 / 1; contain: inline-size; }
+  &:not(:has(> button:not([hidden]))) > figcaption { grid-column: 1 / -1; }
+  .can-zoom { cursor: zoom-in; }
+  .post-image-zoom {
+    grid-area: 2 / 2; align-self: start; justify-self: end;
+    display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+    border: 0; border-radius: 50%; color: #425772; background: transparent; cursor: zoom-in;
+    &:hover, &:focus-visible { color: #1c365c; background: #edf2f8; }
+    &[hidden] { display: none; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .post-image-frame > .post-image-zoom { opacity: 0; pointer-events: none; }
+  .post-image-frame:hover > .post-image-zoom,
+  .post-image-frame:focus-within > .post-image-zoom { opacity: 1; pointer-events: auto; }
+}
+@media (pointer: coarse) {
+  .post-image-frame > .post-image-zoom { width: 44px; height: 44px; }
+}
+html:has(.post-image-viewer[open]) { overflow: hidden; }
+.post-image-viewer {
+  position: fixed; inset: 0; margin: auto; padding: 0; overflow: hidden;
+  width: calc(100% - 2rem); max-width: 1400px; height: 90vh; height: 90dvh;
+  border: 1px solid #aab5c6; border-radius: 12px; background: #fff; color: #202c3e;
+  &[open] { display: flex; flex-direction: column; }
+  &::backdrop { background: rgba(15, 23, 36, .82); }
+  header { display: flex; align-items: center; gap: .4rem; padding: .4rem .7rem; border-bottom: 1px solid #d4dce6; }
+  strong { flex: 1; }
+  button { min-height: 44px; padding: .3rem .65rem; border: 1px solid #c9d0da; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+  .post-image-caption { padding: .55rem .85rem; margin: 0; }
+}
+.post-image-stage {
+  flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #edf0f4;
+  img { display: block; width: auto; max-width: none; height: auto; margin: 0 auto; }
+  &.is-fitted img { width: 100%; height: 100%; object-fit: scale-down; }
+}
+@media print {
+  .post-image-frame button, .post-image-viewer[open] { display: none; }
+}

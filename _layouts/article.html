@@ -17,7 +17,7 @@ type: article
     </details>
   {% endif %}
 
-  <div class="article__content" itemprop="articleBody">{% if page.collection == 'posts' %}{{ content | article_images: site.data.article_image_sizes, page.lightbox }}{% else %}{{ content }}{% endif %}</div>
+  <div class="article__content{% if page.collection == 'posts' %} post-body{% endif %}" itemprop="articleBody">{% if page.collection == 'posts' %}{{ content | article_images: site.data.article_image_sizes, page.lightbox }}{% else %}{{ content }}{% endif %}</div>
 
   {%- if _sharing -%}
     <section class="article__sharing d-print-none">{%- include sharing.html -%}</section>
@@ -34,6 +34,27 @@ type: article
   {%- include scripts/article.js -%}
 </script>
 {% if page.collection == 'posts' %}
+  {% if content contains '<img' %}
+    {% unless page.lightbox or layout.lightbox %}
+      <template id="post-image-zoom">
+        <button type="button" class="post-image-zoom" aria-label="이미지 원본 크기로 보기" aria-haspopup="dialog" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7.5 10h5M10 7.5v5"/>
+          </svg>
+        </button>
+      </template>
+      <dialog class="post-image-viewer" aria-labelledby="post-image-title">
+        <header>
+          <strong id="post-image-title">이미지 확대</strong>
+          <button type="button" data-image-fit>화면에 맞추기</button>
+          <button type="button" data-image-close autofocus>닫기</button>
+        </header>
+        <div class="post-image-stage" tabindex="0" role="region" aria-label="확대 이미지"><img alt=""></div>
+        <p class="post-image-caption" hidden></p>
+      </dialog>
+      <script defer src="{{ '/assets/js/post-images.js' | relative_url }}"></script>
+    {% endunless %}
+  {% endif %}
   {% if content contains '<pre' %}
     <template id="article-code-toolbar">
       <div class="article-code__toolbar">

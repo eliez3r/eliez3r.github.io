@@ -1,5 +1,5 @@
 {% assign cover_series = nil %}
-{% for series in site.data.home_series %}
+{% for series in site.data.series %}
   {% if page.tags contains series.tag %}{% assign cover_series = series %}{% break %}{% endif %}
 {% endfor %}
 {% assign artwork = page.article_header.image.src | default: page.cover %}

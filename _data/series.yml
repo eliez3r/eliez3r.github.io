@@ -10,3 +10,7 @@
 - title: Dreamhack
   tag: dreamhack
   icon: dreamhack
+- title: FC3
+  tag: Fedora Catle 3
+  icon: fc3
+  home: false

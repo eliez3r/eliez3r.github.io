@@ -1,4 +1,4 @@
-<dialog class="post-search" aria-labelledby="post-search-title" data-index="{{ '/assets/search.js' | relative_url }}?v=2">
+<dialog class="post-search" aria-labelledby="post-search-title" data-index="{{ '/assets/search.js' | relative_url }}?v=3">
   <div class="post-search__panel">
     <div class="post-search__heading">
       <h2 id="post-search-title">글 검색</h2>
@@ -11,7 +11,7 @@
     <p class="post-search__status" role="status"></p>
     <nav class="search-series" aria-label="시리즈 바로가기">
       {% assign search_archive = site.paths.archive | default: '/archive.html' | relative_url %}
-      {% for series in site.data.home_series %}
+      {% for series in site.data.series %}
         {% assign series_count = site.tags[series.tag].size %}
         {% if series_count > 0 %}<a href="{{ search_archive }}?tag={{ series.tag | url_encode }}" data-series-title="{{ series.title | escape }}" data-series-tag="{{ series.tag | escape }}" data-count="{{ series_count }}">{{ series.title | escape }} <small>{{ series_count }}편</small></a>{% endif %}
       {% endfor %}
