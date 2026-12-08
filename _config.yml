@@ -198,6 +198,8 @@ exclude:
   - package.json
   - /node_modules
   - /vendor
+  - assets/backup
+  - tools
   - .DS_Store
   - .travis.yml
 
