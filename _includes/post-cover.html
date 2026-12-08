@@ -2,14 +2,14 @@
 {% for series in site.data.series %}
   {% if page.tags contains series.tag %}{% assign cover_series = series %}{% break %}{% endif %}
 {% endfor %}
-{% assign artwork = page.article_header.image.src | default: page.cover %}
+{% assign artwork = page.article_header.image.src | default: site.data.post_header_images[page.cover] | default: page.cover %}
 {% if artwork == nil or artwork == '' %}
   {% if cover_series %}{% assign artwork = '/assets/img/home/' | append: cover_series.icon | append: '.webp' %}{% endif %}
 {% endif %}
 {% assign category = page.categories | first %}
 {% assign archive_url = site.paths.archive | default: '/archive.html' | relative_url %}
 <div class="post-cover series-{{ cover_series.icon | default: 'study' }}">
-  <div class="main post-cover__inner">
+  <div class="main post-cover__inner{% if artwork == nil or artwork == '' %} post-cover__inner--placeholder{% endif %}">
     <div class="post-cover__text">
       <div class="post-cover__path">
         {% if category %}<a class="post-cover__category" href="{{ archive_url }}?category={{ category | url_encode }}">{{ category | capitalize | escape }}</a>{% endif %}
