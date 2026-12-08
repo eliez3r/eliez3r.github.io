@@ -2,12 +2,14 @@
 import functools
 import os
 import shutil
+import struct
 import sys
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote_plus, urlsplit
+from urllib.parse import parse_qs, unquote_plus, urljoin, urlsplit
+from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -17,8 +19,33 @@ class StaticSite(SimpleHTTPRequestHandler):
         pass
 
 
+def check_home_icons(page):
+    manifest_url = page.locator('link[rel="manifest"]').evaluate("el => el.href")
+    response = page.request.get(manifest_url)
+    assert response.ok, manifest_url
+    manifest = response.json()
+    assert manifest["short_name"] and urljoin(manifest_url, manifest["start_url"]) == page.url
+    assert any("maskable" in icon.get("purpose", "").split() for icon in manifest["icons"])
+    apple = page.locator('link[rel="apple-touch-icon"]').evaluate("el => el.href")
+    icons = [(apple, "180x180")]
+    icons.extend((urljoin(manifest_url, icon["src"]), icon["sizes"]) for icon in manifest["icons"])
+    config_url = urljoin(page.url, page.locator('meta[name="msapplication-config"]').get_attribute("content"))
+    config = page.request.get(config_url)
+    assert config.ok, config_url
+    tile = ElementTree.fromstring(config.body()).find(".//square150x150logo")
+    icons.append((urljoin(config_url, tile.attrib["src"]), "150x150"))
+    for url, sizes in icons:
+        response = page.request.get(url)
+        assert response.ok, url
+        png = response.body()
+        assert png.startswith(b"\x89PNG\r\n\x1a\n"), url
+        width, height = struct.unpack(">II", png[16:24])
+        assert f"{width}x{height}" in sizes.split(), url
+
+
 def check_navigation(page, base):
     page.goto(base + "/")
+    check_home_icons(page)
     next_page = page.get_by_role("link", name="다음 페이지")
     expect(next_page).to_have_attribute("href", "/page2/")
     loading = []

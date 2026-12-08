@@ -2,7 +2,7 @@
 <nav class="site-nav{% if include.surface %} site-nav--{{ include.surface }}{% endif %} d-print-none" aria-label="주 메뉴">
   <div class="home-nav">
     <div class="home-nav__group">
-      <a class="home-brand" href="{{ '/' | relative_url }}" aria-label="홈">E</a>
+      <a class="home-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} 홈"><img src="{{ '/assets/eli-ez3r-mark.svg' | relative_url }}" alt="" width="32" height="32"></a>
       <a data-nav-category="write-up" href="{{ nav_archive }}?category=write-up"{% if page.categories contains 'write-up' %} aria-current="location"{% endif %}>Write-up</a>
       <a data-nav-category="study" href="{{ nav_archive }}?category=study"{% if page.categories contains 'study' %} aria-current="location"{% endif %}>Study</a>
     </div>

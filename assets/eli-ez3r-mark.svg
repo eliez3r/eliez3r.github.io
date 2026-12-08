@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>eli_ez3r</title>
+  <rect width="64" height="64" rx="10" fill="#202a40"/>
+  <path fill="#fff6e5" fill-rule="evenodd" d="M19 10h26l9 9v14l-6 6H24v6h30l-6 9H19l-9-9V19z M24 21v11h16V21z"/>
+  <path fill="#ffb21b" d="M48 45h6l-6 9h-7z"/>
+</svg>

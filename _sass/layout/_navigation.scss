@@ -7,13 +7,12 @@
   a[aria-current] { font-weight: 750; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
   a:hover, button:hover { color: #815108; }
   a:focus-visible, button:focus-visible { outline: 3px solid #4182dc; outline-offset: 3px; }
-  .home-brand { background: #202a40; color: #fff; }
 }
 .site-nav.is-ready { position: fixed; }
 .site-nav--cover, .site-nav--home { background: transparent; border-color: transparent; }
 .site-nav--home:not(.is-scrolled) {
   color: #fff;
-  .home-brand { background: #fff; color: #171921; }
+  .home-brand img { box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
   a:hover, button:hover { color: #ffd477; }
 }
 .site-nav.is-scrolled {
@@ -29,8 +28,6 @@ html, .layout--page--sidebar .page__main { scroll-padding-top: 68px; }
   .site-nav .home-nav__group a, .site-nav .home-search {
     min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
   }
-  .site-nav .home-brand { background: transparent; color: inherit; }
-  .site-nav--home:not(.is-scrolled) .home-brand { background: transparent; color: inherit; }
   .site-nav.is-descending:not(:focus-within) { transform: translateY(-101%); }
 }
 

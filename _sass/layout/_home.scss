@@ -45,8 +45,8 @@
 }
 .home-nav__group { display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); }
 .home-nav .home-brand {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px;
-  background: #fff; color: #171921; font-size: 1.25rem; font-weight: 850; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  img { display: block; width: 32px; height: 32px; border-radius: 5px; }
 }
 .home-nav__name { position: absolute; left: 50%; transform: translateX(-50%); font-size: 1.18rem; }
 .home-search {
@@ -147,7 +147,6 @@
 @media (max-width: 400px) {
   .home-nav { font-size: .78rem; white-space: nowrap; }
   .home-nav__group { gap: 8px; }
-  .home-nav .home-brand { width: 26px; height: 26px; }
   .home-search { width: 30px; }
   .home-intro h1 { font-size: clamp(2.35rem, 11.5vw, 2.85rem); }
 }
