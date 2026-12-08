@@ -1,6 +1,13 @@
-{% assign tags = site.tags | sort %}
-<ul class="site-tags">
-  {% for tag in tags %}
-    <li><button type="button" data-tag="{{ tag[0] | escape }}" aria-pressed="false">{{ tag[0] | escape }} <span>{{ tag[1].size }}</span></button></li>
-  {% endfor %}
-</ul>
+<dialog id="archive-picker" class="archive-picker" aria-labelledby="picker-title">
+  <div class="archive-picker__head">
+    <h2 id="picker-title">태그 찾기</h2>
+    <button type="button" class="picker-close">닫기</button>
+  </div>
+  <input type="search" aria-label="현재 분류의 태그 이름 검색" placeholder="현재 분류의 태그 이름 검색" autocomplete="off" autofocus>
+  <div class="archive-picker__groups">
+    <section><h3>추천 주제</h3><ul class="site-tags" data-options="recommended"></ul></section>
+    <section><h3>시리즈</h3><ul class="site-tags" data-options="series"></ul></section>
+    <section><h3>전체 주제</h3><ul class="site-tags" data-options="topics"></ul></section>
+    <p class="picker-empty" role="status" hidden>일치하는 태그가 없습니다.</p>
+  </div>
+</dialog>

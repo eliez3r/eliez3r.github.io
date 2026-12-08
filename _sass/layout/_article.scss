@@ -6,6 +6,9 @@
   margin: map-get($spacers, 4) 0 map-get($spacers, 3) 0;
   word-wrap: break-word;
   @include split-line(top, 4px);
+  .article-return { display: flex; width: fit-content; align-items: center; min-height: 44px; margin-bottom: .5rem; }
+  .article-return::before { content: '←'; margin-right: .4rem; }
+  .article-return[hidden] { display: none; }
   .series-progress { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
   & > .previous, & > .next {
     width: 50%;

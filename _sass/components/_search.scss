@@ -201,8 +201,18 @@
   &::-webkit-search-cancel-button { display: none; }
 }
 .post-search__status { color: #45526a; font-size: .9rem; }
+.post-search [hidden] { display: none; }
+.search-series {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem;
+  a { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; padding: .35rem .6rem; border-radius: .5rem; border: 1px solid #cad3df; color: #223452; min-height: 44px; overflow-wrap: anywhere; }
+  small { color: #516179; }
+}
+.search-browse { display: inline-flex; min-height: 44px; align-items: center; }
+.post-search button, .post-search input { min-height: 44px; }
+.post-search__results small { display: block; color: #4c5b70; font-size: .78rem; }
+.search-series-result { border: 1px solid #a6b6cd; }
 .post-search__results {
   max-height: 52vh; max-height: 52dvh; overflow-y: auto; margin: 0; padding: 0; list-style: none;
-  a { display: block; padding: .55rem; color: #233756; border-radius: .4rem; overflow-wrap: anywhere; }
+  a { display: block; min-height: 44px; padding: .55rem; color: #233756; border-radius: .4rem; overflow-wrap: anywhere; }
   a:hover, a[aria-current="true"] { background: #e9eef8; }
 }

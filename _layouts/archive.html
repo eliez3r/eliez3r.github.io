@@ -28,17 +28,27 @@ titles:
 
 <div class="layout--archive js-all">
   <div class="archive-filters" hidden>
+    <div class="archive-categories" role="group" aria-label="글 분류">
+      <button type="button" data-category="" aria-pressed="true">전체</button>
+      {% for category in site.categories %}<button type="button" data-category="{{ category[0] | escape }}" aria-pressed="false">{{ category[0] | capitalize | escape }}</button>{% endfor %}
+    </div>
+    <div class="archive-toolbar">
+      <button class="archive-picker-open" type="button" aria-haspopup="dialog" aria-controls="archive-picker">태그 찾기</button>
+      <button class="archive-chip" type="button" hidden><span></span> <b aria-hidden="true">×</b></button>
+      <button type="button" class="archive-reset" hidden>전체 초기화</button>
+    </div>
+    {% include tags.html %}
     <div class="archive-selection">
       {% for series in site.data.home_series %}
         <img hidden data-series-tag="{{ series.tag | escape }}" data-series-icon="{{ series.icon }}" data-series-title="{{ series.title | escape }}" src="{{ '/assets/img/home/' | append: series.icon | append: '.webp' | relative_url }}" width="60" height="60" alt="">
       {% endfor %}
       <p role="status">전체 글 · {{ site.posts.size }}편</p>
-      <button type="button" class="archive-reset" hidden>초기화</button>
     </div>
-    <details class="archive-tags">
-      <summary>태그 선택</summary>
-      {% include tags.html %}
-    </details>
+    <div class="archive-empty" hidden>
+      <p>선택한 분류에 이 태그의 글이 없습니다.</p>
+      <button type="button" data-clear-tag>태그 해제</button>
+      <button type="button" data-all-categories>전체 분류에서 보기</button>
+    </div>
   </div>
   <div class="js-result layout--archive__result">
     {%- include article-list.html articles=site.posts type='brief' show_info=true reverse=true group_by='year' -%}
@@ -49,5 +59,6 @@ titles:
 <script>
   {%- include scripts/archieve.js -%}
 </script>
+<script defer src="{{ '/assets/js/archive-return.js' | relative_url }}"></script>
 
 {{ content }}

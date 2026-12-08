@@ -7,7 +7,7 @@ import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote_plus, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -78,13 +78,106 @@ def check_article(page, base):
 
     page.keyboard.press("/")
     dialog = page.get_by_role("dialog")
+    expect(dialog.locator(".search-series a")).to_have_count(4)
+    series_count = dialog.locator('[data-series-title="webhacking.kr"]').get_attribute("data-count")
     dialog.get_by_role("searchbox").fill("webhacking.kr")
-    expect(dialog.get_by_role("link").first).to_contain_text("Web.kr")
+    expect(dialog.locator(".post-search__results a").first).to_have_text(f"webhacking.kr 시리즈 {series_count}편 보기")
+    dialog.get_by_role("searchbox").press("ArrowDown")
+    expect(dialog.locator('a[aria-current="true"]')).to_contain_text("Level 01")
+    dialog.get_by_role("searchbox").fill("pwntools")
+    expect(dialog.locator(".post-search__results a").first).to_contain_text("pwntools 정리")
+    expect(dialog.locator(".post-search__results small").first).to_have_text("태그 · pwntools")
+    dialog.get_by_role("searchbox").fill("no-such-blog-topic-000")
+    expect(dialog.locator(".search-browse")).to_be_visible()
+    expect(dialog.get_by_role("searchbox")).to_have_value("no-such-blog-topic-000")
     dialog.get_by_role("searchbox").fill("Pipeline")
     expect(dialog.get_by_role("link").first).to_contain_text("Pipeline")
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
 
+
+def check_filters(page, base):
+    page.goto(base + "/archive.html?category=study")
+    picker = page.locator("#archive-picker")
+    opener = page.locator(".archive-picker-open")
+    status = page.locator(".archive-selection [role=status]")
+    raw = page.locator(".js-result li[data-tags]").evaluate_all("rows => rows.map(r => [r.dataset.categories, r.dataset.tags])")
+    rows = [(categories.split(), {unquote_plus(t).lower() for t in tags.split(",")}) for categories, tags in raw]
+    study = [tags for categories, tags in rows if "study" in categories]
+    study_label = f"Study · {len(study)}편"
+    filtered_label = f"Study / pwntools · {sum('pwntools' in tags for tags in study)}편"
+    expect(status).to_have_text(study_label)
+    expect(page.locator('.site-nav [data-nav-category="study"]')).to_have_attribute("aria-current", "location")
+    opener.click()
+    expect(picker.get_by_role("searchbox")).to_be_focused()
+    expect(picker.locator('[data-tag="LOB"]')).to_have_count(0)
+    assert 0 < picker.locator('[data-options="recommended"] button').count() <= 6
+    page.keyboard.press("Escape")
+    expect(opener).to_be_focused()
+    page.keyboard.press("Tab")
+    assert not picker.evaluate("el => el.contains(document.activeElement)")
+    opener.click()
+    picker.get_by_role("searchbox").fill("pwntools")
+    picker.locator('[data-tag="pwntools"]').click()
+    expect(status).to_have_text(filtered_label)
+    expect(opener).to_be_focused()
+    shared = page.url
+    assert parse_qs(urlsplit(shared).query) == {"category": ["study"], "tag": ["pwntools"]}
+    other = page.context.new_page()
+    other.goto(shared)
+    expect(other.locator(".archive-selection [role=status]")).to_have_text(filtered_label)
+    other.close()
+
+    row = page.locator(".js-result li:visible a").filter(has_text="pwntools 정리").first
+    post_url = row.get_attribute("href")
+    top = row.bounding_box()["y"]
+    row.click()
+    back = page.get_by_role("link", name="Study 목록으로")
+    expect(back).to_have_attribute("href", shared)
+    back.click()
+    expect(page).to_have_url(shared)
+    expect(row).to_be_focused()
+    assert abs(row.bounding_box()["y"] - top) < 5
+    page.locator(".archive-chip").click()
+    expect(status).to_have_text(study_label)
+    page.go_back()
+    expect(status).to_have_text(filtered_label)
+    page.go_forward()
+    expect(status).to_have_text(study_label)
+
+    for alias in ("plt", "PLT"):
+        page.goto(base + "/archive.html?tag=" + alias)
+        expect(status).to_have_text(f"PLT · {sum('plt' in tags for _, tags in rows)}편")
+        page.locator('[data-category="study"]').click()
+        expect(status).to_have_text(f"Study / PLT · {sum('plt' in tags for tags in study)}편")
+    page.goto(base + "/archive.html?tag=LOB")
+    page.locator('.site-nav [data-nav-category="study"]').click()
+    expect(status).to_have_text("Study / LOB · 0편")
+    page.get_by_role("button", name="전체 분류에서 보기").click()
+    expect(status).to_have_text(f"LOB · {sum('lob' in tags for _, tags in rows)}편")
+    page.goto(base + post_url)
+    expect(page.locator(".article-return")).to_have_attribute("href", "/archive.html?category=study")
+
+
+def check_mobile_layout(page, base):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base + "/")
+    expect(page.locator(".home-post h3").first).to_be_in_viewport(ratio=1)
+    expect(page.locator(".home-post time").first).to_be_in_viewport(ratio=1)
+    page.set_viewport_size({"width": 320, "height": 560})
+    page.goto(base + "/archive.html")
+    page.locator(".archive-picker-open").click()
+    picker = page.locator("#archive-picker")
+    box = picker.bounding_box()
+    assert abs(box["y"] + box["height"] - 560) < 2
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    picker.get_by_role("searchbox").fill("webhacking")
+    expect(picker.locator('[data-tag="webhacking.kr(old)"]')).to_be_visible()
+    picker.get_by_role("searchbox").press("Tab")
+    page.keyboard.press("Tab")
+    expect(picker.locator(".picker-close")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(page.locator(".archive-picker-open")).to_be_focused()
 
 def run(directory):
     handler = functools.partial(StaticSite, directory=str(directory))
@@ -100,7 +193,9 @@ def run(directory):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             check_navigation(page, base)
+            check_filters(page, base)
             check_article(page, base)
+            check_mobile_layout(page, base)
             assert not errors, errors
         server.shutdown()
     print("Pagination, loading state, archive history, series navigation, TOCs and search passed.")

@@ -5,11 +5,19 @@
       <button type="button" class="post-search__close">닫기</button>
     </div>
     <div class="post-search__field">
-      <input type="search" aria-label="제목, 태그, 시리즈 검색" placeholder="제목, 태그, 시리즈 검색" autocomplete="off" autofocus>
+      <input type="search" aria-label="전체 글에서 제목, 태그, 시리즈 검색" placeholder="전체 글에서 제목, 태그, 시리즈 검색" autocomplete="off" autofocus>
       <button type="button" class="post-search__clear" hidden>지우기</button>
     </div>
     <p class="post-search__status" role="status"></p>
+    <nav class="search-series" aria-label="시리즈 바로가기">
+      {% assign search_archive = site.paths.archive | default: '/archive.html' | relative_url %}
+      {% for series in site.data.home_series %}
+        {% assign series_count = site.tags[series.tag].size %}
+        {% if series_count > 0 %}<a href="{{ search_archive }}?tag={{ series.tag | url_encode }}" data-series-title="{{ series.title | escape }}" data-series-tag="{{ series.tag | escape }}" data-count="{{ series_count }}">{{ series.title | escape }} <small>{{ series_count }}편</small></a>{% endif %}
+      {% endfor %}
+    </nav>
     <ul class="post-search__results"></ul>
+    <a class="search-browse" href="{{ '/' | relative_url }}#series" hidden>시리즈 둘러보기</a>
   </div>
 </dialog>
 <script>{% include search-providers/default/search.js %}</script>

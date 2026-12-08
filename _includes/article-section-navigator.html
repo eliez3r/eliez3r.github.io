@@ -38,8 +38,13 @@
   {%- assign _next = page.next -%}
 {%- endif -%}
 
-{%- if _series or _next or _previous -%}
+{%- if _series or _next or _previous or page.collection == 'posts' -%}
   <nav class="article__section-navigator clearfix" aria-label="{% if _series %}시리즈 탐색{% else %}이전 글과 다음 글{% endif %}">
+    {% if page.collection == 'posts' %}
+      {% assign return_archive = site.paths.archive | default: '/archive.html' | relative_url %}
+      {% assign return_category = page.categories | first %}
+      <a class="article-return" data-archive="{{ return_archive }}" href="{{ return_archive }}{% if return_category %}?category={{ return_category | url_encode }}{% endif %}"{% if _series %} hidden{% endif %}>{% if return_category %}{{ return_category | capitalize | escape }} 목록으로{% else %}아카이브 목록으로{% endif %}</a>
+    {% endif %}
     {% if _series %}
       <div class="series-progress">
         <strong>{{ _series.title | escape }} · {{ _series.position }}/{{ _series.total }}</strong>

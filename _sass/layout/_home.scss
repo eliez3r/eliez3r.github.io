@@ -132,9 +132,17 @@
   .home-masthead { min-height: 320px; }
   .home-masthead--compact { min-height: auto; }
   .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .series-card { padding: 7px; }
+  .series-card {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 .4rem; padding: 9px 8px;
+    img { grid-row: span 2; width: 32px; height: 32px; object-fit: contain; }
+    strong { margin: 0; font-size: .92rem; line-height: 1.25; overflow-wrap: anywhere; }
+    span { font-size: .76rem; }
+  }
   .post-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .home-post--featured { grid-row: auto; }
+  .home-post--featured {
+    grid-row: auto;
+    .home-post__text { order: -1; padding: .3rem .35rem; }
+  }
 }
 @media (max-width: 400px) {
   .home-nav { font-size: .78rem; white-space: nowrap; }

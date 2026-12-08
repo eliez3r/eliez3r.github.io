@@ -33,3 +33,4 @@ type: article
 <script>
   {%- include scripts/article.js -%}
 </script>
+{% if page.collection == 'posts' %}<script defer src="{{ '/assets/js/archive-return.js' | relative_url }}"></script>{% endif %}

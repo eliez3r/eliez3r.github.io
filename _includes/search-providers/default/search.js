@@ -5,6 +5,10 @@
   var close = dialog.querySelector('.post-search__close');
   var status = dialog.querySelector('[role="status"]');
   var results = dialog.querySelector('ul');
+  var shortcuts = dialog.querySelector('.search-series');
+  var seriesLinks = Array.from(shortcuts.querySelectorAll('a'));
+  var browse = dialog.querySelector('.search-browse');
+  var aliases = new Map(Object.entries({{ site.data.tag_aliases | jsonify }}));
   var opener, entries, selected, loading = false;
 
   function select(index) {
@@ -18,26 +22,47 @@
     results.textContent = '';
     selected = null;
     clear.hidden = !input.value;
+    shortcuts.hidden = Boolean(query);
+    browse.hidden = true;
     if (!query || !entries) {
       status.textContent = query ? (loading ? '검색 목록을 불러오는 중입니다.' : '검색 목록을 불러올 수 없습니다. 다시 열어 주세요.') : '';
       return;
     }
     var titles = [], topics = [];
     entries.forEach(function (entry) {
-      if (entry.title.toLowerCase().includes(query)) titles.push(entry);
-      else if ((entry.tags || []).concat(entry.series || []).some(function (label) {
-        return label.toLowerCase().includes(query);
-      })) topics.push(entry);
+      if (entry.title.toLowerCase().includes(query)) {
+        titles.push({entry: entry});
+        return;
+      }
+      var tag = (entry.tags || []).find(function (t) { return t.toLowerCase().includes(query); });
+      if (tag) topics.push({entry: entry, reason: '태그 · ' + (aliases.get(tag) || tag)});
+      else if (entry.series && entry.series.toLowerCase().includes(query)) topics.push({entry: entry, reason: '시리즈 · ' + entry.series});
     });
     var fragment = document.createDocumentFragment();
-    titles.concat(topics).forEach(function (entry) {
+    var exact = seriesLinks.find(function (link) {
+      return [link.dataset.seriesTitle, link.dataset.seriesTag].some(function (name) { return name.toLowerCase() === query; });
+    });
+    if (exact) {
+      var seriesLink = document.createElement('a');
+      seriesLink.className = 'search-series-result';
+      seriesLink.href = exact.href;
+      seriesLink.textContent = exact.dataset.seriesTitle + ' 시리즈 ' + exact.dataset.count + '편 보기';
+      fragment.appendChild(document.createElement('li')).appendChild(seriesLink);
+    }
+    titles.concat(topics).forEach(function (match) {
       var link = document.createElement('a');
-      link.textContent = entry.title;
-      link.href = entry.url;
+      link.textContent = match.entry.title;
+      link.href = match.entry.url;
+      if (match.reason) {
+        var reason = document.createElement('small');
+        reason.textContent = match.reason;
+        link.appendChild(reason);
+      }
       fragment.appendChild(document.createElement('li')).appendChild(link);
     });
     results.appendChild(fragment);
-    var count = results.children.length;
+    var count = titles.length + topics.length;
+    browse.hidden = count > 0 || Boolean(exact);
     status.textContent = count ? '검색 결과 ' + count + '편' : '검색 결과가 없습니다.';
     select(0);
   }
@@ -68,7 +93,7 @@
     button.addEventListener('click', function () { open(button); });
   });
   document.addEventListener('keydown', function (event) {
-    if (dialog.open || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (document.querySelector('dialog[open]') || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
     if (!['/', 's'].includes(event.key) || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     var trigger = Array.from(document.querySelectorAll('.js-search-toggle')).find(function (button) { return button.offsetWidth > 0; });
     if (trigger) { event.preventDefault(); open(trigger); }
@@ -102,7 +127,8 @@
       return;
     }
     if (event.key !== 'Tab') return;
-    var last = results.lastElementChild ? results.lastElementChild.firstChild : (clear.hidden ? input : clear);
+    var controls = Array.from(dialog.querySelectorAll('button, input, a[href]')).filter(function (el) { return el.getClientRects().length; });
+    var last = controls[controls.length - 1];
     if (event.shiftKey && document.activeElement === close) {
       event.preventDefault(); last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
