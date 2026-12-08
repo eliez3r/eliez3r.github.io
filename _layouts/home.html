@@ -6,6 +6,7 @@ title: 홈
 {% assign page_number = paginator.page | default: 1 %}
 {% assign recent_posts = paginator.posts | default: site.posts %}
 <main class="home layout--home">
+  {% if page_number == 1 %}<script>{% include scripts/home-intro.js %}</script>{% endif %}
   {% include site-nav.html surface='home' %}
   <header class="home-masthead{% if page_number > 1 %} home-masthead--compact{% endif %}">
     {% if page_number == 1 %}

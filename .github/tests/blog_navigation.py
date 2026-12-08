@@ -43,6 +43,33 @@ def check_home_icons(page):
         assert f"{width}x{height}" in sizes.split(), url
 
 
+def check_home_intro(context, base):
+    for width, height in [(1280, 840), (390, 844)]:
+        page = context.new_page()
+        page.emulate_media(reduced_motion="no-preference")
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(base + "/", wait_until="domcontentloaded")
+        masthead = page.locator(".home-masthead")
+        series = page.locator("#series")
+        expect(masthead).to_have_css("min-height", f"{height}px")
+        expect(series).not_to_be_in_viewport()
+        expect(series.get_by_role("heading")).to_be_in_viewport(ratio=1)
+        expect(series).to_have_css("opacity", "1")
+        expect(masthead).to_have_css("animation-name", "none")
+        settled_height = masthead.bounding_box()["height"]
+        assert settled_height < height
+        page.reload(wait_until="domcontentloaded")
+        assert masthead.bounding_box()["height"] == settled_height
+        page.close()
+
+    page = context.new_page()
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto(base + "/#series")
+    expect(page.locator("#series")).to_be_in_viewport()
+    expect(page.locator(".home-masthead")).to_have_css("animation-name", "none")
+    page.close()
+
+
 def check_navigation(page, base):
     page.goto(base + "/")
     check_home_icons(page)
@@ -330,6 +357,7 @@ def run(directory):
             context = browser.new_context(viewport={"width": 1280, "height": 840}, reduced_motion="reduce")
             # Site navigation and search must work independently of external embeds and CDNs.
             context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base + "/") else r.abort())
+            check_home_intro(context, base)
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))

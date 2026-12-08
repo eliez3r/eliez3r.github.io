@@ -54,7 +54,7 @@ html, .layout--page--sidebar .page__main { scroll-padding-top: 68px; }
   ::view-transition-group(root), ::view-transition-group(site-menu) { animation-duration: .2s; }
   .site-nav { view-transition-name: site-menu; transition: transform .2s ease, background-color .18s ease, color .18s ease; }
   html, .layout--page--sidebar .page__main { scroll-behavior: smooth; }
-  .motion-fallback .page__content, .motion-fallback .home-masthead { animation: page-appear .18s ease-out; }
+  .motion-fallback .page__content, .motion-fallback .home-masthead__art { animation: page-appear .18s ease-out; }
   .page-loader__preview::after, .is-loading-media::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.82) 50%, transparent 70%);

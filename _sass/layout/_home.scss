@@ -67,8 +67,23 @@
 }
 @keyframes type-letter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes type-caret { from, to { opacity: 1; } }
+@keyframes home-masthead-settle {
+  from { min-height: 100vh; min-height: 100dvh; }
+}
+@keyframes home-content-appear {
+  from { opacity: 0; transform: translateY(14px); }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-  .home-title-letter {
+  .home--opening {
+    --intro-delay: 1.35s;
+    > .home-masthead {
+      animation: home-masthead-settle .85s cubic-bezier(.65, 0, .25, 1) var(--intro-delay) backwards;
+    }
+    > section {
+      animation: home-content-appear .85s ease-out var(--intro-delay) backwards;
+    }
+  }
+  .home--opening .home-title-letter {
     position: relative;
     --type-delay: calc(var(--letter-index) * 65ms);
     animation: type-letter 1ms step-end var(--type-delay) backwards;
