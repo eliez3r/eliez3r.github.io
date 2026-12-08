@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 17"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180041
+title: "[Web.kr] Level 17 · 자바스크립트 수식 평가"
+excerpt: "버튼이 참조하는 자바스크립트 수식을 읽고 브라우저가 계산한 값이 입력값 비교에 쓰이는 과정을 확인합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180041
 date: 2018-09-03 14:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ```php

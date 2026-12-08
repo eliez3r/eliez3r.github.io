@@ -1,15 +1,11 @@
 ---
-title: "ARM의 Pipeline"
-tags: [arm, pipeline, assembly]
-author: eli_ez3r
-key: 20190005
+title: "ARM Pipeline · 명령어 인출, 해석, 실행"
+excerpt: "ARM 코어가 명령어를 인출하고 해석하고 실행하는 세 단계를 겹쳐 처리할 때 클록마다 어떤 일이 일어나는지 살펴봅니다."
 category: study
+tags: [arm, pipeline, assembly]
+key: 20190005
 date: 2019-11-14 00:00:00 +0900
-modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/arm_logo.png
+cover: /assets/img/arm_logo.png
 ---
 
 -----

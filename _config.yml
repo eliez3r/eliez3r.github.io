@@ -208,6 +208,7 @@ defaults:
       type: posts
     values:
       layout: article
+      author: eli_ez3r
       sharing: true
       license: true
       category: post

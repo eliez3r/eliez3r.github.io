@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level10. skeleton"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180010
+title: "[LOB] Level10. skeleton · 인자 문자열의 수명"
+excerpt: "skeleton이 명령행 인자를 사용한 뒤 지우는 과정을 따라가며 함수 실행 중 남아 있는 데이터의 범위를 살펴봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180010
 date: 2018-08-30 00:00:00 +0900
 modify_date: 2019-11-13
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ argvHunter](#){:.button.button--outline-success.button--pill}

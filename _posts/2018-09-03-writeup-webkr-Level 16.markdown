@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 16"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180040
+title: "[Web.kr] Level 16 · 키보드와 마우스 이벤트"
+excerpt: "키를 누르면 별표가 생기고 마우스를 올리면 지워지는 화면을 예로 들어 입력 이벤트와 DOM 변경을 연결해 봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180040
 date: 2018-09-03 13:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 16/4E5A62F4-0F2D-4C82-86D1-14DF4F8AC772.png" width="400px">

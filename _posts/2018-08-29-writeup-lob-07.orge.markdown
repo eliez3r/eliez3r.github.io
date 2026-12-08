@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level07. orge"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180007
+title: "[LOB] Level07. orge · 실행 경로와 argv"
+excerpt: "orge를 예로 들어 C 프로그램이 실행 경로를 어떤 인자로 전달받는지, 경로 문자열의 길이는 어떻게 계산하는지 살펴봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180007
 date: 2018-08-29 02:00:00 +0900
 modify_date: 2024-04-26
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ Check argv[0]](#){:.button.button--outline-success.button--pill}

@@ -1,15 +1,11 @@
 ---
-title: "[DreamHack] addition-quiz"
-tags: [dreamhack, pwntools, writeup, misc]
-author: eli_ez3r
-key: 20240000
+title: "[Dreamhack] addition-quiz · 반복되는 덧셈 문제"
+excerpt: "두 수의 합을 여러 번 확인하는 C 프로그램을 읽고 Python에서 문제와 답을 주고받는 과정을 정리합니다."
 category: write-up
+tags: [dreamhack, pwntools, writeup, misc]
+key: 20240000
 date: 2024-04-22 00:00:00 +0900
-modify_date: 2024-04-22
-article_header:
-  type: cover
-  image:
-    src: /assets/img/Dreamhack_logo.svg
+cover: /assets/img/Dreamhack_logo.svg
 ---
 
 -----

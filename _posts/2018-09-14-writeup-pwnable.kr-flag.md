@@ -1,16 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/flag"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180053
+title: "[pwnable.kr] Toddler/flag · UPX 실행 파일"
+excerpt: "flag의 실행 파일이 어떤 형식으로 압축되어 있는지 확인하고 압축 전후에 관찰할 수 있는 문자열을 비교합니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180053
 date: 2018-09-14 00:00:00 +0900
-modify_date: 2018-09-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
-
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 -----

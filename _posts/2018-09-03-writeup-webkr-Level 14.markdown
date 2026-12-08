@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 14"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180038
+title: "[Web.kr] Level 14 · URL 문자열과 인덱스"
+excerpt: "버튼을 눌렀을 때 자바스크립트가 현재 URL에서 문자의 위치를 찾고 입력값과 비교하는 과정을 읽습니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180038
 date: 2018-09-03 11:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 14/5F9BF4BF-6EB1-4E74-B763-6DF6BCF4F9F9.png" width="400px">

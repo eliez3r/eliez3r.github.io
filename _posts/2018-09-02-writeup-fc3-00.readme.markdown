@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Readme"
-tags: [Fedora Catle 3]
-author: eli_ez3r
-key: 20180021
+title: "[FC3] Readme · 실습 환경과 다섯 레벨 안내"
+excerpt: "해커스쿨 FC3 가상 머신의 실습 환경, 메모리 보호 설정과 다섯 문제의 이름을 한곳에 정리했습니다."
 category: write-up
+tags: [Fedora Catle 3]
+key: 20180021
 date: 2018-09-02 00:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [ReadMe](#){:.button.button--outline-success.button--pill}

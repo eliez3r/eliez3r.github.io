@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 04"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180029
+title: "[Web.kr] Level 04 · 인코딩과 해시 구별하기"
+excerpt: "문제 화면에 표시된 문자열의 형식을 살펴보고 Base64 인코딩과 해시가 맡는 역할을 구분합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180029
 date: 2018-09-03 02:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 04/637DD772-03E3-4FB0-BB79-4D2A60193796.png" width="500px">

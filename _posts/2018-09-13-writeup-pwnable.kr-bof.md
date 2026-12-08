@@ -1,16 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/bof"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180052
+title: "[pwnable.kr] Toddler/bof · 지역 버퍼와 스택"
+excerpt: "bof의 입력 함수와 지역 버퍼를 소스와 디버거에서 비교하며 함수 호출 전후의 스택 모양을 살펴봅니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180052
 date: 2018-09-13 00:00:00 +0900
-modify_date: 2018-09-13
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
-
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 -----

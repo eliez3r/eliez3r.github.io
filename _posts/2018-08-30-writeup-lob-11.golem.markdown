@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level11. golem"
-tags: [LOB, writeup, LD_PRELOAD]
-author: eli_ez3r
-key: 20180011
+title: "[LOB] Level11. golem · 스택과 공유 라이브러리"
+excerpt: "golem에서 스택 영역을 정리하는 코드와 공유 라이브러리가 프로세스에 적재되는 모습을 살펴봅니다."
 category: write-up
+tags: [LOB, writeup, LD_PRELOAD]
+key: 20180011
 date: 2018-08-30 01:00:00 +0900
 modify_date: 2019-11-13
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ Stack Destroyer](#){:.button.button--outline-success.button--pill}

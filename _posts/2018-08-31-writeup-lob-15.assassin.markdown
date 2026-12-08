@@ -1,15 +1,11 @@
 ---
-title: "[LOB]Level15. assassin"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180015
+title: "[LOB] Level15. assassin · 코드와 스택 영역"
+excerpt: "assassin에 등장하는 주소들을 코드, 스택, 공유 라이브러리 영역으로 구분해 읽어 봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180015
 date: 2018-08-31 00:00:00 +0900
-modify_date: 2018-08-31
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [No Stack, No RTL](#){:.button.button--outline-success.button--pill}

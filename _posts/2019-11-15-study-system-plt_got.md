@@ -1,15 +1,10 @@
 ---
-title: "PLT와 GOT를 파헤쳐보자"
-tags: [plt, got, static link, dynamic link, linking]
-author: eli_ez3r
-key: 20190007
+title: "PLT와 GOT · 동적 링킹에서 함수가 연결되는 과정"
+excerpt: "실행 파일이 외부 함수를 호출할 때 PLT와 GOT가 각각 맡는 역할을 따라가고 정적 링킹과 동적 링킹을 비교합니다."
 category: study
+tags: [plt, got, static link, dynamic link, linking]
+key: 20190007
 date: 2019-11-15 01:00:00 +0900
-modify_date: 2019-11-15
-article_header:
-  type: cover
-  image:
-    src:
 ---
 
 ## PLT (Procedure Linkage Table)

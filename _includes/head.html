@@ -3,10 +3,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {%- include snippets/get-article-title.html article=page -%}
-<title>{%- if __return -%}{{ __return }} - {{ site.title }}{%- else -%}{{ site.title }}{%- endif -%}</title>
+{%- assign _page_title = __return -%}
+<title>{%- if _page_title -%}{{ _page_title | escape }} - {% endif -%}{{ site.title | escape }}</title>
 
-<meta name="description" content="{%- if page.excerpt -%}{{ page.excerpt | strip_html | strip_newlines | strip | truncate: 160 }}{%- else -%}{{ site.description }}{%- endif -%}">
-<link rel="canonical" href="{%- include snippets/page-url.html -%}">
+{%- assign _description = page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- capture _canonical_url -%}{%- include snippets/page-url.html -%}{%- endcapture -%}
+<meta name="description" content="{{ _description | escape }}">
+<link rel="canonical" href="{{ _canonical_url | escape }}">
+{%- if page.collection == 'posts' -%}
+  {%- assign _share_image = page.cover | default: page.article_header.image.src -%}
+  {%- assign _image_extension = _share_image | split: '?' | first | split: '.' | last | downcase -%}
+  {%- if _share_image == blank or _image_extension == 'svg' -%}
+    {%- assign _share_image = site.author.avatar -%}
+    {%- for series in site.data.home_series -%}
+      {%- if page.tags contains series.tag -%}
+        {%- assign _share_image = '/assets/img/home/' | append: series.icon | append: '.webp' -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ _page_title | escape }}">
+  <meta property="og:description" content="{{ _description | escape }}">
+  <meta property="og:url" content="{{ _canonical_url | escape }}">
+  {%- if _share_image -%}<meta property="og:image" content="{{ _share_image | absolute_url | escape }}">{%- endif -%}
+{%- endif -%}
 
 {%- assign _paths_rss = site.paths.rss | default: site.data.variables.default.paths.rss -%}
 {%- include snippets/get-nav-url.html path=_paths_rss -%}

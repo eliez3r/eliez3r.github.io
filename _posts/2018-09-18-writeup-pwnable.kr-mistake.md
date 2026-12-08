@@ -1,15 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/mistake"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180057
+title: "[pwnable.kr] Toddler/mistake · C 연산자 우선순위"
+excerpt: "파일을 열고 결과를 검사하는 C 표현식을 예로 들어 대입과 비교의 우선순위가 실행 결과에 미치는 영향을 살펴봅니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180057
 date: 2018-09-18 00:00:00 +0900
-modify_date: 2018-09-18
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 -----

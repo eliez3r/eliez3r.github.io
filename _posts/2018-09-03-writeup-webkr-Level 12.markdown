@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 12"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180037
+title: "[Web.kr] Level 12 · 자바스크립트 문자열 읽기"
+excerpt: "읽기 어렵게 표현된 자바스크립트에서 문자와 숫자가 어떻게 조합되는지 브라우저에서 확인합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180037
 date: 2018-09-03 10:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 12/image-20180731074944555.png" width="400px">

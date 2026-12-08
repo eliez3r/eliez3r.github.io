@@ -1,15 +1,11 @@
 ---
-title: "[LOB]Level14. giant"
-tags: [LOB, writeup, RTL]
-author: eli_ez3r
-key: 20180014
+title: "[LOB] Level14. giant · libc와 execve"
+excerpt: "giant의 소스 코드에서 libc와 execve의 관계를 읽고, 프로그램이 라이브러리 함수의 위치를 어떻게 표현하는지 정리합니다."
 category: write-up
+tags: [LOB, writeup, RTL]
+key: 20180014
 date: 2018-08-30 04:00:00 +0900
-modify_date: 2018-08-30
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ Only Execve](#){:.button.button--outline-success.button--pill}

@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level17. succubus"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180017
+title: "[LOB] Level17. succubus · 함수 호출 순서"
+excerpt: "succubus의 여러 함수가 어떤 순서로 호출되며 각 단계에서 어떤 조건을 확인하는지 소스 코드와 대조합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180017
 date: 2018-08-31 02:00:00 +0900
 modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Function Calls](#){:.button.button--outline-success.button--pill}

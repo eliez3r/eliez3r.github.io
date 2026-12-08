@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level09. vampire"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180009
+title: "[LOB] Level09. vampire · 주소의 바이트 표현"
+excerpt: "vampire에서 검사하는 주소를 바이트 단위로 나누어 보고, 소스 코드의 조건을 디버거에 표시된 값과 대조합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180009
 date: 2018-08-29 04:00:00 +0900
 modify_date: 2024-04-26
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Check 0xBFFF](#){:.button.button--outline-success.button--pill}

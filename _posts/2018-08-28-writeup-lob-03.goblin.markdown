@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level03. goblin"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180003
+title: "[LOB] Level03. goblin · 표준 입력"
+excerpt: "앞선 레벨은 명령행 인자를 받았지만 goblin은 표준 입력을 읽습니다. 입력 방식이 달라졌을 때 관찰되는 차이를 기록합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180003
 date: 2018-08-28 03:00:00 +0900
 modify_date: 2024-04-24
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 [+ stdin](#){:.button.button--outline-success.button--pill}
 > cobolt / hacking exposed

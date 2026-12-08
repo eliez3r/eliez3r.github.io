@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level16. zombie_assassin"
-tags: [LOB, writeup, fake EBP]
-author: eli_ez3r
-key: 20180016
+title: "[LOB] Level16. zombie_assassin · EBP와 스택 프레임"
+excerpt: "zombie_assassin의 디버거 기록을 따라 EBP가 가리키는 위치와 함수 호출 뒤에 남는 스택 값을 살펴봅니다."
 category: write-up
+tags: [LOB, writeup, fake EBP]
+key: 20180016
 date: 2018-08-31 01:00:00 +0900
 modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Fake EBP](#){:.button.button--outline-success.button--pill}

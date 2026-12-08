@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Level4. evil_wizard"
-tags: [Fedora Catle 3, writeup, GOT overwrite]
-author: eli_ez3r
-key: 20180025
+title: "[FC3] Level4. evil_wizard · 외부 함수와 GOT"
+excerpt: "evil_wizard에서 외부 함수를 참조하는 코드와 GOT 항목을 함께 보며 동적 연결 구조를 살펴봅니다."
 category: write-up
+tags: [Fedora Catle 3, writeup, GOT overwrite]
+key: 20180025
 date: 2018-09-02 04:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [got overwriting](#){:.button.button--outline-success.button--pill}

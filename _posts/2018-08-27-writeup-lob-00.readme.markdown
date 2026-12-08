@@ -1,15 +1,11 @@
 ---
-title: "[LOB]Readme"
-tags: [LOB]
-author: eli_ez3r
-key: 20180000
+title: "[LOB] Readme · BOF 원정대 소개와 실습 환경"
+excerpt: "해커스쿨 BOF 원정대의 구성과 VMware 실습 환경에 접속하는 방법, 레벨을 진행할 때 지켜야 할 규칙을 정리합니다."
 category: write-up
+tags: [LOB, BOF, VMware]
+key: 20180000
 date: 2018-08-27 00:00:00 +0900
-modify_date: 2018-08-27
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [ReadMe](#){:.button.button--outline-success.button--pill}

@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Level5. dark_stone"
-tags: [Fedora Catle 3, writeup, GOT overwrite, remote]
-author: eli_ez3r
-key: 20180026
+title: "[FC3] Level5. dark_stone · 네트워크 입출력"
+excerpt: "FC3의 마지막 문제인 dark_stone의 서버 코드에서 네트워크로 전달된 입력이 처리되는 과정을 읽습니다."
 category: write-up
+tags: [Fedora Catle 3, writeup, GOT overwrite, remote]
+key: 20180026
 date: 2018-09-02 05:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [got Overwriting Remote](#){:.button.button--outline-success.button--pill}

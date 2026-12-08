@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level20. death_knight"
-tags: [LOB, writeup, BOF, remote]
-author: eli_ez3r
-key: 20180020
+title: "[LOB] Level20. death_knight · 소켓 서버의 구조"
+excerpt: "LOB 마지막 레벨인 death_knight에서 서버가 연결을 받고 자식 프로세스에 요청 처리를 맡기는 흐름을 읽습니다."
 category: write-up
+tags: [LOB, writeup, BOF, remote]
+key: 20180020
 date: 2018-09-01 00:00:00 +0900
 modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Remote BoF](#){:.button.button--outline-success.button--pill}

@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 10"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180035
+title: "[Web.kr] Level 10 · 마우스 이벤트와 화면 좌표"
+excerpt: "화면의 문자를 클릭하거나 마우스를 올렸을 때 좌표가 바뀌는 과정을 HTML 이벤트 코드로 확인합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180035
 date: 2018-09-03 08:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ![image-20180728232337075](http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 10/image-20180728232337075.png)

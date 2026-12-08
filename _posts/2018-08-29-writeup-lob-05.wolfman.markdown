@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level05. wolfman"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180005
+title: "[LOB] Level05. wolfman · 버퍼 초기화"
+excerpt: "wolfman에서는 입력을 복사한 뒤 버퍼를 다시 비웁니다. orc와 달라진 코드가 메모리에 어떤 흔적을 남기는지 살펴봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180005
 date: 2018-08-29 00:00:00 +0900
 modify_date: 2024-04-26
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ BufferHunter](#){:.button.button--outline-success.button--pill}

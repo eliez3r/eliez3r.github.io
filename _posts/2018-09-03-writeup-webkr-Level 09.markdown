@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 09"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180034
+title: "[Web.kr] Level 09 · 번호에 따라 달라지는 응답"
+excerpt: "번호 버튼을 눌렀을 때 달라지는 요청 값과 응답 문구를 나란히 놓고 비교합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180034
 date: 2018-09-03 07:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 09/image-20180731082324421.png" width="300px">

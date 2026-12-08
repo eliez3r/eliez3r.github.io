@@ -1,15 +1,11 @@
 ---
-title: "[Plaid CTF 2013] ROPasaurusrex"
-tags: [ROPasaurusrex, Plaid CTF 2013, writeup]
-author: eli_ez3r
-key: 20180049
+title: "[Plaid CTF 2013] ROPasaurusrex · ELF 바이너리 분석"
+excerpt: "ROPasaurusrex의 실행 파일을 정적 분석한 결과와 디버거에서 관찰한 메모리 배치, 보호 설정을 대조합니다."
 category: write-up
+tags: [ROPasaurusrex, Plaid CTF 2013, writeup]
+key: 20180049
 date: 2018-09-10 00:00:00 +0900
 modify_date: 2024-04-24
-article_header:
-  type: cover
-  image:
-    src:
 ---
 
 [ROP](#){:.button.button--outline-success.button--pill}

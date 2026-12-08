@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level19. xavius"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180019
+title: "[LOB] Level19. xavius · fgets와 입력 버퍼"
+excerpt: "xavius에서 fgets로 읽은 문자열이 메모리에 놓이는 과정과 그 뒤에 실행되는 초기화 코드를 살펴봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180019
 date: 2018-08-31 04:00:00 +0900
 modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [fgets + destroyers](#){:.button.button--outline-success.button--pill}

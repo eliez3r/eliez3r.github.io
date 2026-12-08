@@ -1,15 +1,11 @@
 ---
-title: "웹 취약점 점검 도구로써의 cURL 사용법"
-tags: [curl, HTTP header, HTTP method, manual, telnet, 웹취약점분석]
-author: eli_ez3r
-key: 20190003
+title: "cURL로 HTTP 응답 헤더와 메서드 확인하기"
+excerpt: "cURL로 서버의 응답 헤더와 지원 메서드를 확인하고, cURL이 없는 환경에서 같은 HTTP 요청을 살펴보는 방법을 정리합니다."
 category: study
+tags: [curl, HTTP header, HTTP method, manual, telnet, 웹취약점분석]
+key: 20190003
 date: 2019-10-25 01:00:00 +0900
 modify_date: 2021-02-26
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ![Image](http://eliez3r.synology.me/assets/blog/study/web/curl/1.jpg)

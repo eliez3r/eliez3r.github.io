@@ -1,15 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/leg"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180056
+title: "[pwnable.kr] Toddler/leg · ARM 명령어와 레지스터"
+excerpt: "leg의 C 코드와 ARM 어셈블리를 나란히 읽으며 각 함수에서 관찰한 레지스터 값과 반환값을 대조합니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180056
 date: 2018-09-17 00:00:00 +0900
-modify_date: 2018-09-17
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 ```

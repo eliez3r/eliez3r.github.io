@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level08. troll"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180008
+title: "[LOB] Level08. troll · 명령행 인자의 개수"
+excerpt: "troll의 인자 개수 검사를 읽으며 argc가 무엇을 세는지, 실행 시 전달한 인자가 스택에서 어떻게 보이는지 확인합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180008
 date: 2018-08-29 03:00:00 +0900
 modify_date: 2024-04-26
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ Check argc](#){:.button.button--outline-success.button--pill}

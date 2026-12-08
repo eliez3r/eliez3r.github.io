@@ -1,15 +1,11 @@
 ---
-title: "[LOB]Level13. bugbear"
-tags: [LOB, writeup, RTL]
-author: eli_ez3r
-key: 20180013
+title: "[LOB] Level13. bugbear · 라이브러리 함수 호출"
+excerpt: "bugbear의 호출 과정을 따라가며 실행 파일의 코드와 프로세스에 적재된 공유 라이브러리의 관계를 살펴봅니다."
 category: write-up
+tags: [LOB, writeup, RTL]
+key: 20180013
 date: 2018-08-30 03:00:00 +0900
-modify_date: 2018-08-30
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [RTL : Return To Library](#){:.button.button--outline-success.button--pill}

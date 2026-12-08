@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level04. orc"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180004
+title: "[LOB] Level04. orc · 환경 변수와 스택"
+excerpt: "orc의 소스 코드에서 환경 변수를 지우는 부분을 찾아 초기화 전후의 메모리 상태를 비교합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180004
 date: 2018-08-28 04:00:00 +0900
 modify_date: 2024-04-25
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ EggHunter](#){:.button.button--outline-success.button--pill}

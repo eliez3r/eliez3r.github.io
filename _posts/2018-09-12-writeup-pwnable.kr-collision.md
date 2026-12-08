@@ -1,16 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/collision"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180051
+title: "[pwnable.kr] Toddler/collision · 바이트와 정수 표현"
+excerpt: "같은 입력을 바이트 문자열과 정수 배열로 읽을 때 계산 결과가 어떻게 달라지는지 collision의 코드로 살펴봅니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180051
 date: 2018-09-12 00:00:00 +0900
-modify_date: 2018-09-12
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
-
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 -----

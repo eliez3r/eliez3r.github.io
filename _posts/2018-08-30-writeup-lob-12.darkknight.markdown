@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level12. darkknight"
-tags: [LOB, writeup, FPO]
-author: eli_ez3r
-key: 20180012
+title: "[LOB] Level12. darkknight · 프레임 포인터"
+excerpt: "darkknight의 배열 크기와 복사 길이를 비교하고 함수가 반환될 때 저장된 프레임 포인터가 하는 일을 정리합니다."
 category: write-up
+tags: [LOB, writeup, FPO]
+key: 20180012
 date: 2018-08-30 02:00:00 +0900
 modify_date: 2019-11-14
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [SFP](#){:.button.button--outline-success.button--pill}

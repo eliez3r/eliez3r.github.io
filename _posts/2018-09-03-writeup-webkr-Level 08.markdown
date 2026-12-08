@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 08"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180033
+title: "[Web.kr] Level 08 · User-Agent와 접속 기록"
+excerpt: "브라우저가 전송하는 User-Agent 헤더와 서버의 접속 기록을 함께 읽으며 요청 정보가 저장되는 과정을 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180033
 date: 2018-09-03 06:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ```php

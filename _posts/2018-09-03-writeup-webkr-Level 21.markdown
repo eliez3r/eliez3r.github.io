@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 21"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180045
+title: "[Web.kr] Level 21 · 조건에 따른 응답 비교"
+excerpt: "서로 다른 입력에 대해 페이지가 보여 주는 결과를 비교하며 데이터베이스 질의의 참과 거짓이 화면에 나타나는 방식을 읽습니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180045
 date: 2018-09-03 18:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 21/image-20180726144412211.png" width="400px">

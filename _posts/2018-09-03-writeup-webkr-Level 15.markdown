@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 15"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180039
+title: "[Web.kr] Level 15 · 경고창과 페이지 이동"
+excerpt: "접근 경고가 뜬 뒤 이전 페이지로 돌아가는 동작을 HTTP 응답과 대조해 브라우저가 처리한 순서를 확인합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180039
 date: 2018-09-03 12:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 15/DC7DAE26-507F-442B-88B9-060A5EB66AE6.png" width="500px">

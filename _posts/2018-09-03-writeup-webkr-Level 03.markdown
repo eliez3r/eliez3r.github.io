@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 03"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180028
+title: "[Web.kr] Level 03 · 네모로직과 결과 등록"
+excerpt: "네모로직을 완성한 뒤 이름을 등록하는 과정을 따라가며 폼 데이터와 결과 페이지에 표시되는 값을 비교합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180028
 date: 2018-09-03 01:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 03/image-20180729124055653.png" width="300px">

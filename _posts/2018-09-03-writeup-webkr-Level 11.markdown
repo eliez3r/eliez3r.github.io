@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 11"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180036
+title: "[Web.kr] Level 11 · PHP 정규표현식 읽기"
+excerpt: "문제에 나온 정규표현식을 숫자, 문자, 공백 조건으로 나누어 PHP가 어떤 입력 형식을 검사하는지 읽습니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180036
 date: 2018-09-03 09:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 11/image-20180730141047950.png" width="400px">

@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 05"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180030
+title: "[Web.kr] Level 05 · 로그인과 회원가입 화면"
+excerpt: "로그인과 회원가입 페이지를 오가며 브라우저에서 실행되는 자바스크립트와 서버에 전달되는 폼 데이터를 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180030
 date: 2018-09-03 03:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 05/image-20180729140333626.png" width="400px">

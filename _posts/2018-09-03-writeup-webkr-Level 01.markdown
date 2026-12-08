@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 01"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180027
+title: "[Web.kr] Level 01 · 쿠키와 사용자 레벨"
+excerpt: "브라우저에 저장된 쿠키와 PHP가 화면에 표시하는 사용자 레벨 사이의 관계를 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180027
 date: 2018-09-03 00:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ## keyword : cookie 변조

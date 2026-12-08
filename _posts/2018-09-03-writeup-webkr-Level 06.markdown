@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 06"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180031
+title: "[Web.kr] Level 06 · Base64와 쿠키"
+excerpt: "PHP 소스에서 쿠키를 저장하고 읽는 부분을 비교하며 Base64 인코딩과 디코딩의 순서를 정리합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180031
 date: 2018-09-03 04:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 06/B2AE219F-AC72-4011-AA48-75D1CB29645F.png" width="400px">

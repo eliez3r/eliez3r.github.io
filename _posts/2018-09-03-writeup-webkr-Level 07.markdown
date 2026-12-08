@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 07"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180032
+title: "[Web.kr] Level 07 · PHP 입력 처리와 SQL"
+excerpt: "PHP가 숫자 입력을 받아 데이터베이스에 질의하고 결과에 따라 다른 페이지를 보여주는 과정을 따라갑니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180032
 date: 2018-09-03 05:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 07/image-20180729233649699.png" width="150px">

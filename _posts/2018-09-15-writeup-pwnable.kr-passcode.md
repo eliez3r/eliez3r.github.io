@@ -1,15 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/passcode"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180054
+title: "[pwnable.kr] Toddler/passcode · scanf와 포인터"
+excerpt: "passcode의 로그인 코드를 따라가며 scanf가 값을 저장할 주소를 인자로 받는 이유를 살펴봅니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180054
 date: 2018-09-15 00:00:00 +0900
-modify_date: 2018-09-15
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 -----

@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Level1. iron_golem"
-tags: [Fedora Catle 3, writeup, fake SFP]
-author: eli_ez3r
-key: 20180022
+title: "[FC3] Level1. iron_golem · 메모리 보호 설정"
+excerpt: "iron_golem을 예로 들어 FC3 환경의 스택 실행 권한과 라이브러리 주소 배치를 살펴봅니다."
 category: write-up
+tags: [Fedora Catle 3, writeup, fake SFP]
+key: 20180022
 date: 2018-09-02 01:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Fake SFP + ASCII](#){:.button.button--outline-success.button--pill}

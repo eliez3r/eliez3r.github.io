@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Level2. dark_eyes"
-tags: [Fedora Catle 3, writeup, RET sleding]
-author: eli_ez3r
-key: 20180023
+title: "[FC3] Level2. dark_eyes · 프레임 포인터 보존"
+excerpt: "dark_eyes에서 문자열을 복사하기 전후에 프레임 포인터 값을 따로 저장하고 복원하는 코드를 읽습니다."
 category: write-up
+tags: [Fedora Catle 3, writeup, RET sleding]
+key: 20180023
 date: 2018-09-02 02:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [RET Sleding](#){:.button.button--outline-success.button--pill}

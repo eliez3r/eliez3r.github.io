@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level06. darkelf"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180006
+title: "[LOB] Level06. darkelf · 입력 길이 제한"
+excerpt: "darkelf와 wolfman의 소스를 비교해 새로 추가된 인자 길이 검사와 버퍼 초기화 조건을 짚어봅니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180006
 date: 2018-08-29 01:00:00 +0900
 modify_date: 2024-04-26
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [+ Check Length of argv[1]](#){:.button.button--outline-success.button--pill}

@@ -1,15 +1,10 @@
 ---
-title: "SFP(Stack Frame Pointer) Overflow"
-tags: [SFP, FPO, 1Byte Overflow]
-author: eli_ez3r
-key: 20190001
+title: "SFP Overflow · 저장된 프레임 포인터와 함수 반환"
+excerpt: "LOB darkknight를 예로 들어 저장된 프레임 포인터의 값이 달라졌을 때 두 함수의 반환 과정이 어떻게 바뀌는지 추적합니다."
 category: study
+tags: [SFP, FPO, 1Byte Overflow]
+key: 20190001
 date: 2019-10-17 00:00:00 +0900
-modify_date: 2019-10-17
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 

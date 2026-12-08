@@ -1,15 +1,12 @@
 ---
-title: "[LOB]Level02. cobolt"
-tags: [LOB, writeup]
-author: eli_ez3r
-key: 20180002
+title: "[LOB] Level02. cobolt · 작은 버퍼와 메모리 배치"
+excerpt: "gremlin보다 버퍼가 작아진 cobolt에서 지역 배열, 실행 인자, 환경 변수가 프로세스 메모리의 어디에 놓이는지 비교합니다."
 category: write-up
+tags: [LOB, writeup]
+key: 20180002
 date: 2018-08-28 01:00:00 +0900
 modify_date: 2024-04-23
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 [+ Small Buffer](#){:.button.button--outline-success.button--pill}
 > greamlin / hello bof world

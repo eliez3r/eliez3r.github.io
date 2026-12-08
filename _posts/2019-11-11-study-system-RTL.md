@@ -1,15 +1,10 @@
 ---
-title: "Return To Library(RTL) 넌 뭐냐?"
-tags: [RTL, Return To Library, plt, got]
-author: eli_ez3r
-key: 20190004
+title: "RTL(Return To Library)과 공유 라이브러리"
+excerpt: "Return To Library라는 용어가 뜻하는 바를 정리하고 실행 파일이 공유 라이브러리 함수를 참조하는 구조를 살펴봅니다."
 category: study
+tags: [RTL, Return To Library, plt, got]
+key: 20190004
 date: 2019-11-11 00:00:00 +0900
-modify_date: 2019-11-11
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ### 0x00. 개요

@@ -1,15 +1,11 @@
 ---
-title: "[pwnable.kr]Toddler/random"
-tags: [pwnable.kr, Toddler's Bottle, writeup]
-author: eli_ez3r
-key: 20180055
+title: "[pwnable.kr] Toddler/random · C의 의사난수"
+excerpt: "random에서 사용하는 rand 함수의 반환값을 관찰하며 초기 상태와 의사난수 수열의 관계를 살펴봅니다."
 category: write-up
+tags: [pwnable.kr, Toddler's Bottle, writeup]
+key: 20180055
 date: 2018-09-16 00:00:00 +0900
-modify_date: 2018-09-16
-article_header:
-  type: cover
-  image:
-    src: /assets/img/write-up/pwnable_kr.png
+cover: /assets/img/write-up/pwnable_kr.png
 ---
 
 ```

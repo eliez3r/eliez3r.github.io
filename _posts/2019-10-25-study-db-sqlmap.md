@@ -1,15 +1,10 @@
 ---
-title: "SQL Injection 분석도구 SQLMap 사용법"
-tags: [database, sqlmap, manual, sql injection, pentesterlab, 웹취약점분석]
-author: eli_ez3r
-key: 20190002
+title: "sqlmap 사용법 · HTTP 요청으로 살펴보는 데이터베이스 점검"
+excerpt: "sqlmap의 설치와 도움말을 소개하고 실습 사이트의 GET 요청을 예로 들어 데이터베이스 점검 결과를 읽는 방법을 정리합니다."
 category: study
+tags: [database, sqlmap, manual, sql injection, pentesterlab, 웹취약점분석]
+key: 20190002
 date: 2019-10-25 00:00:00 +0900
-modify_date: 2019-10-25
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ![logo](http://eliez3r.synology.me/assets/blog/study/db/sqlmap/logo.png){:.border.rounded}

@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 20"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180044
+title: "[Web.kr] Level 20 · 제출 시간 제한이 있는 폼"
+excerpt: "시간 제한이 있는 웹 폼에서 입력란의 값과 제출 시점이 결과에 어떻게 반영되는지 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180044
 date: 2018-09-03 17:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 20/image-20180726143450823.png" width="500px">

@@ -1,15 +1,11 @@
 ---
-title: "[python]pwntools 정리"
-tags: [python, manual, pwntools]
-author: eli_ez3r
-key: 20190006
+title: "[Python] pwntools 정리 · 설치와 입출력 함수"
+excerpt: "pwntools 설치부터 프로세스나 네트워크 연결로 데이터를 주고받는 함수까지 자주 쓰는 Python 인터페이스를 정리합니다."
 category: study
+tags: [python, manual, pwntools]
+key: 20190006
 date: 2019-11-15 00:00:00 +0900
-modify_date: 2019-11-15
-article_header:
-  type: cover
-  image:
-    src: /assets/img/manual/pwntools_logo.png
+cover: /assets/img/manual/pwntools_logo.png
 ---
 
 ## 0x00. pwntools?

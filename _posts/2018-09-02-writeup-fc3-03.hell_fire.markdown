@@ -1,15 +1,11 @@
 ---
-title: "[FC3]Level3. hell_fire"
-tags: [Fedora Catle 3, writeup, fake EBP]
-author: eli_ez3r
-key: 20180024
+title: "[FC3] Level3. hell_fire · 네트워크 서비스와 함수 호출"
+excerpt: "hell_fire가 네트워크 서비스로 실행될 때의 환경을 확인하고, 같은 문제를 분석한 두 가지 풀이 기록을 비교합니다."
 category: write-up
+tags: [Fedora Catle 3, writeup, fake EBP]
+key: 20180024
 date: 2018-09-02 03:00:00 +0900
-modify_date: 2018-09-02
-article_header:
-  type: cover
-  image:
-    src: /assets/img/hackerschool_logo.png
+cover: /assets/img/hackerschool_logo.png
 ---
 
 [Another Fake EBP or got Overwriting](#){:.button.button--outline-success.button--pill}

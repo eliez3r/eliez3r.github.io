@@ -1,15 +1,10 @@
 ---
-title: "포맷스트링 공격(Format String Attack)"
-tags: [Foramt String Attack, printf, 포맷인자, 포맷지시자]
-author: eli_ez3r
-key: 20180048
+title: "포맷 문자열과 printf의 동작 원리"
+excerpt: "C의 printf가 포맷 지시자와 가변 인자를 어떻게 해석하는지 예제로 살펴보고 외부 입력을 포맷 문자열로 사용할 때의 문제를 정리합니다."
 category: study
+tags: [Format String Attack, printf, 포맷인자, 포맷지시자]
+key: 20180048
 date: 2018-09-04 00:00:00 +0900
-modify_date: 2018-09-04
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 -----

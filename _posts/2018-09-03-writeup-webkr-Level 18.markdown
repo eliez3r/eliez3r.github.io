@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 18"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180042
+title: "[Web.kr] Level 18 · GET 매개변수와 입력 검사"
+excerpt: "PHP가 URL에서 번호를 읽은 뒤 문자열을 검사하는 조건을 원본 요청과 비교합니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180042
 date: 2018-09-03 15:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ![1803B656-F722-44A1-B725-4C4C33E1B6E2](http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 18/1803B656-F722-44A1-B725-4C4C33E1B6E2.png)

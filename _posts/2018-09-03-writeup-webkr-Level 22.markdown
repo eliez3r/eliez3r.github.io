@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 22"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180046
+title: "[Web.kr] Level 22 · 로그인 상태와 암호 해시"
+excerpt: "회원가입부터 로그인까지의 요청을 따라가며 세션 정보와 MD5 해시가 각각 어디에 쓰이는지 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180046
 date: 2018-09-03 19:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 <img src="http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 22/image-20180731213530251.png" width="400px">

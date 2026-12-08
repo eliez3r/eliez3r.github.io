@@ -1,15 +1,10 @@
 ---
-title: "[Web.kr]Level 23"
-tags: [wargame, webhacking.kr(old), writeup]
-author: eli_ez3r
-key: 20180047
+title: "[Web.kr] Level 23 · 문자열 필터의 동작"
+excerpt: "여러 문자열을 입력했을 때 달라지는 응답 문구를 비교하며 페이지의 입력 필터가 검사하는 범위를 살펴봅니다."
 category: write-up
+tags: [wargame, webhacking.kr(old), writeup]
+key: 20180047
 date: 2018-09-03 20:00:00 +0900
-modify_date: 2018-09-03
-article_header:
-  type: cover
-  image:
-    src: 
 ---
 
 ![4](http://eliez3r.synology.me/assets/blog/writeup/webkr/Level 23/image-20180726154434963.png)
