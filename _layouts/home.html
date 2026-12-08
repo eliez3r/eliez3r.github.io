@@ -1,34 +1,70 @@
 ---
-layout: articles
-titles:
-  en      : &EN       Home
-  en-GB   : *EN
-  en-US   : *EN
-  en-CA   : *EN
-  en-AU   : *EN
-  zh-Hans : &ZH_HANS  主页
-  zh      : *ZH_HANS
-  zh-CN   : *ZH_HANS
-  zh-SG   : *ZH_HANS
-  zh-Hant : &ZH_HANT  主頁
-  zh-TW   : *ZH_HANT
-  zh-HK   : *ZH_HANT
-  ko      : &KO       홈
-  ko-KR   : *KO
-show_title: false
-articles:
-  data_source: paginator.posts
-  article_type: BlogPosting
-  show_cover: false
-  show_excerpt: true
-  show_readmore: true
-  show_info: true
+layout: base
+title: 홈
 ---
-<div class="layout--home">
-  {%- include paginator.html -%}
-</div>
-<script>
-  {%- include scripts/home.js -%}
-</script>
+{% assign archive_path = site.paths.archive | default: '/archive.html' | relative_url %}
+{% assign page_number = paginator.page | default: 1 %}
+{% assign recent_posts = paginator.posts | default: site.posts %}
+<main class="home layout--home">
+  <header class="home-masthead{% if page_number > 1 %} home-masthead--compact{% endif %}">
+    <nav class="home-nav home-inner" aria-label="주 메뉴">
+      <div class="home-nav__group">
+        <a class="home-brand" href="{{ '/' | relative_url }}" aria-label="홈">E</a>
+        <a href="{{ archive_path }}?category=write-up">Write-up</a>
+        <a href="{{ archive_path }}?category=study">Study</a>
+      </div>
+      <a class="home-nav__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+      <div class="home-nav__group">
+        <a href="{{ archive_path }}">아카이브</a>
+        <a href="{{ '/about.html' | relative_url }}">소개</a>
+        {% if site.search.provider %}<button class="home-search js-search-toggle" type="button" aria-label="글 검색"><span aria-hidden="true"></span></button>{% endif %}
+      </div>
+    </nav>
+    {% if page_number == 1 %}
+      <div class="home-intro">
+        <h1>{{ site.author.name }} <span>Hacking Blog</span></h1>
+        <p>워게임 풀이와 보안 연구 기록</p>
+      </div>
+      <a class="home-down" href="#series" aria-label="시리즈 둘러보기"><span aria-hidden="true">↓</span></a>
+    {% endif %}
+  </header>
 
-{{ content }}
+  {% if page_number == 1 %}
+    <section class="home-series home-inner" id="series" aria-labelledby="series-title">
+      <h2 id="series-title">시리즈 둘러보기</h2>
+      <div class="series-grid">
+        {% for series in site.data.home_series %}
+          {% assign entries = site.tags[series.tag] %}
+          {% if entries.size > 0 %}
+            <a class="series-card" href="{{ archive_path }}?tag={{ series.tag | url_encode }}">
+              <img src="{{ '/assets/img/home/' | append: series.icon | append: '.webp' | relative_url }}" width="100" height="100" alt="">
+              <strong>{{ series.title }}</strong><span>{{ entries.size }}편</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="home-feed" aria-labelledby="recent-title">
+    <div class="home-inner">
+      <div class="home-heading">
+        {% if page_number == 1 %}<h2 id="recent-title">최근 글</h2>{% else %}<h1 id="recent-title">글 목록 · {{ page_number }}쪽</h1>{% endif %}
+        <a href="{{ archive_path }}">전체 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="post-grid">
+        {% for post in recent_posts %}
+          {% include home-post.html post=post featured=forloop.first %}
+        {% endfor %}
+      </div>
+      {% include paginator.html %}
+    </div>
+  </section>
+  {{ content }}
+  <div class="home-inner">{% include adsense.html %}</div>
+</main>
+{% include footer.html %}
+{% if site.search.provider and site.search.provider != 'default' %}
+  <script>{% include scripts/lib/modal.js %}</script>
+{% endif %}
+{% include search-dialog.html %}

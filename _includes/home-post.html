@@ -1,0 +1,35 @@
+{% assign entry = include.post %}
+{% assign cover = entry.cover | default: entry.article_header.image.src %}
+{% assign tint = 'slate' %}
+{% assign icon = nil %}
+{% for series in site.data.home_series %}
+  {% if entry.tags contains series.tag %}
+    {% assign icon = series.icon %}
+    {% assign tint = series.icon %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% unless cover %}
+  {% if entry.tags contains 'log4j' %}
+    {% assign icon = 'logs' %}
+  {% elsif entry.tags contains 'plt' or entry.tags contains 'PLT' %}
+    {% assign icon = 'linking' %}
+  {% endif %}
+  {% if icon %}{% assign cover = '/assets/img/home/' | append: icon | append: '.webp' %}{% endif %}
+{% endunless %}
+<article class="home-post{% if include.featured %} home-post--featured{% endif %}">
+  <a href="{{ entry.url | relative_url }}">
+    <div class="home-post__image tint-{{ tint }}">
+      {% if cover %}
+        {% include snippets/get-nav-url.html path=cover %}
+        <img src="{{ __return | escape }}" alt="" loading="lazy">
+      {% else %}
+        <span aria-hidden="true">&gt;_</span>
+      {% endif %}
+    </div>
+    <div class="home-post__text">
+      <h3>{{ entry.title | escape }}</h3>
+      <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | korean_date: '%Y.%m.%d' }}</time>
+    </div>
+  </a>
+</article>

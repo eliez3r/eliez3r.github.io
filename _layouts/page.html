@@ -171,7 +171,7 @@ layout: base
             {%- if page.article_header.image.src -%}
               {%- include snippets/get-nav-url.html path=page.article_header.image.src -%}
               {%- assign _header_image_src = __return -%}
-              <img class="article__header--cover" src="{{ _header_image_src }}"></img>
+              <img class="article__header--cover" src="{{ _header_image_src | escape }}" alt="">
             {%- endif -%}
           {%- endif -%}
         {%- endif -%}
@@ -236,9 +236,7 @@ layout: base
 {%- if _lightbox == true -%}
   <div class="modal d-print-none js-page-gallery-modal"><div class="gallery"></div></div>
 {%- endif -%}
-{%- if _header != false -%}
-  <div class="modal modal--overflow page__search-modal d-print-none js-page-search-modal">{%- include search.html -%}</div>
-{%- endif -%}
+{%- if _header != false -%}{% include search-dialog.html %}{%- endif -%}
 </div>
 
 

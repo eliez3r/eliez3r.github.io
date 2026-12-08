@@ -1,0 +1,5 @@
+{% if site.search.provider == 'default' %}
+  {% include search-providers/default/search.html %}
+{% elsif site.search.provider %}
+  <div class="modal modal--overflow page__search-modal d-print-none js-page-search-modal" role="dialog" aria-modal="true" aria-label="글 검색">{% include search.html %}</div>
+{% endif %}

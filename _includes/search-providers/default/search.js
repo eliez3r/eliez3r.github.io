@@ -1,112 +1,104 @@
-var SOURCES = window.TEXT_VARIABLES.sources;
-var PAHTS = window.TEXT_VARIABLES.paths;
-window.Lazyload.js([SOURCES.jquery, PAHTS.search_js], function() {
-  var search = (window.search || (window.search = {}));
-  var searchData = window.TEXT_SEARCH_DATA || {};
+(function () {
+  var dialog = document.querySelector('.post-search');
+  var input = dialog.querySelector('input');
+  var clear = dialog.querySelector('.post-search__clear');
+  var close = dialog.querySelector('.post-search__close');
+  var status = dialog.querySelector('[role="status"]');
+  var results = dialog.querySelector('ul');
+  var opener, entries, selected, loading = false;
 
-  function memorize(f) {
-    var cache = {};
-    return function () {
-      var key = Array.prototype.join.call(arguments, ',');
-      if (key in cache) return cache[key];
-      else return cache[key] = f.apply(this, arguments);
+  function select(index) {
+    if (selected) selected.removeAttribute('aria-current');
+    selected = results.children[index] && results.children[index].firstChild;
+    if (selected) selected.setAttribute('aria-current', 'true');
+  }
+
+  function render() {
+    var query = input.value.trim().toLowerCase();
+    results.textContent = '';
+    selected = null;
+    clear.hidden = !input.value;
+    if (!query || !entries) {
+      status.textContent = query ? (loading ? '검색 목록을 불러오는 중입니다.' : '검색 목록을 불러올 수 없습니다. 다시 열어 주세요.') : '';
+      return;
+    }
+    entries.forEach(function (entry) {
+      if (!entry.title.toLowerCase().includes(query)) return;
+      var link = document.createElement('a');
+      link.textContent = entry.title;
+      link.href = entry.url;
+      results.appendChild(document.createElement('li')).appendChild(link);
+    });
+    var count = results.children.length;
+    status.textContent = count ? '검색 결과 ' + count + '편' : '검색 결과가 없습니다.';
+    select(0);
+  }
+
+  function loadIndex() {
+    if (entries || loading) return;
+    loading = true;
+    var script = document.createElement('script');
+    script.src = dialog.dataset.index;
+    script.onload = function () {
+      entries = [].concat.apply([], Object.values(window.TEXT_SEARCH_DATA));
+      loading = false;
+      render();
     };
+    script.onerror = function () { loading = false; render(); };
+    document.head.appendChild(script);
   }
 
-  /// search
-  function searchByQuery(query) {
-    var i, j, key, keys, cur, _title, result = {};
-    keys = Object.keys(searchData);
-    for (i = 0; i < keys.length; i++) {
-      key = keys[i];
-      for (j = 0; j < searchData[key].length; j++) {
-        cur = searchData[key][j], _title = cur.title;
-        if ((result[key] === undefined || result[key] && result[key].length < 4 )
-          && _title.toLowerCase().indexOf(query.toLowerCase()) >= 0) {
-          if (result[key] === undefined) {
-            result[key] = [];
-          }
-          result[key].push(cur);
-        }
-      }
-    }
-    return result;
+  function open(trigger) {
+    opener = trigger;
+    dialog.showModal();
+    document.documentElement.classList.add('search-open');
+    input.focus();
+    loadIndex();
   }
 
-  var renderHeader = memorize(function(header) {
-    return $('<p class="search-result__header">' + header + '</p>');
+  document.querySelectorAll('.js-search-toggle').forEach(function (button) {
+    button.addEventListener('click', function () { open(button); });
   });
-
-  var renderItem = function(index, title, url) {
-    return $('<li class="search-result__item" data-index="' + index + '"><a class="button" href="' + url + '">' + title + '</a></li>');
-  };
-
-  function render(data) {
-    if (!data) { return null; }
-    var $root = $('<ul></ul>'), i, j, key, keys, cur, itemIndex = 0;
-    keys = Object.keys(data);
-    for (i = 0; i < keys.length; i++) {
-      key = keys[i];
-      $root.append(renderHeader(key));
-      for (j = 0; j < data[key].length; j++) {
-        cur = data[key][j];
-        $root.append(renderItem(itemIndex++, cur.title, cur.url));
-      }
-    }
-    return $root;
-  }
-
-  // search box
-  var $result = $('.js-search-result'), $resultItems;
-  var lastActiveIndex, activeIndex;
-
-  function clear() {
-    $result.html(null);
-    $resultItems = $('.search-result__item'); activeIndex = 0;
-  }
-  function onInputNotEmpty(val) {
-    $result.html(render(searchByQuery(val)));
-    $resultItems = $('.search-result__item'); activeIndex = 0;
-    $resultItems.eq(0).addClass('active');
-  }
-
-  search.clear = clear;
-  search.onInputNotEmpty = onInputNotEmpty;
-
-  function updateResultItems() {
-    lastActiveIndex >= 0 && $resultItems.eq(lastActiveIndex).removeClass('active');
-    activeIndex >= 0 && $resultItems.eq(activeIndex).addClass('active');
-  }
-
-  function moveActiveIndex(direction) {
-    var itemsCount = $resultItems ? $resultItems.length : 0;
-    if (itemsCount > 1) {
-      lastActiveIndex = activeIndex;
-      if (direction === 'up') {
-        activeIndex = (activeIndex - 1 + itemsCount) % itemsCount;
-      } else if (direction === 'down') {
-        activeIndex = (activeIndex + 1 + itemsCount) % itemsCount;
-      }
-      updateResultItems();
-    }
-  }
-
-  // Char Code: 13  Enter, 37  ⬅, 38  ⬆, 39  ➡, 40  ⬇
-  $(window).on('keyup', function(e) {
-    var modalVisible = search.getModalVisible && search.getModalVisible();
-    if (modalVisible) {
-      if (e.which === 38) {
-        modalVisible && moveActiveIndex('up');
-      } else if (e.which === 40) {
-        modalVisible && moveActiveIndex('down');
-      } else if (e.which === 13) {
-        modalVisible && $resultItems && activeIndex >= 0 && $resultItems.eq(activeIndex).children('a')[0].click();
-      }
+  document.addEventListener('keydown', function (event) {
+    if (dialog.open || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (!['/', 's'].includes(event.key) || event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    var trigger = Array.from(document.querySelectorAll('.js-search-toggle')).find(function (button) { return button.offsetWidth > 0; });
+    if (trigger) { event.preventDefault(); open(trigger); }
+  });
+  close.addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    document.documentElement.classList.remove('search-open');
+    input.value = '';
+    render();
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  clear.addEventListener('click', function () { input.value = ''; render(); input.focus(); });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function (event) {
+    if (event.isComposing || event.keyCode === 229 || !selected) return;
+    if (event.key === 'Enter') {
+      event.preventDefault(); selected.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      var count = results.children.length;
+      var index = Array.prototype.indexOf.call(results.children, selected.parentElement);
+      select((index + (event.key === 'ArrowDown' ? 1 : -1) + count) % count);
+      selected.scrollIntoView({ block: 'nearest' });
     }
   });
-
-  $result.on('mouseover', '.search-result__item > a', function() {
-    var itemIndex = $(this).parent().data('index');
-    itemIndex >= 0 && (lastActiveIndex = activeIndex, activeIndex = itemIndex, updateResultItems());
+  dialog.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    var last = results.lastElementChild ? results.lastElementChild.firstChild : (clear.hidden ? input : clear);
+    if (event.shiftKey && document.activeElement === close) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); close.focus();
+    }
   });
-});
+})();

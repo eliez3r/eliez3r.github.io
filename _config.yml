@@ -9,7 +9,7 @@ description: > # this means to ignore newlines until "Language & timezone"
 
 ## => Language and Timezone
 ##############################
-lang: en # the language of your site, default as "en"
+lang: ko
 timezone: # see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones for the available values
 
 
@@ -67,14 +67,14 @@ toc:
 ## => Markdown Enhancements
 ##############################
 ## Mathjax
-mathjax: true # false (default), true
+mathjax: false # Enable in the front matter of pages that use math.
 mathjax_autoNumber: true # false (default), true
 
 ## Mermaid
-mermaid: true # false (default), true
+mermaid: false
 
 ## Chart
-chart: true # false (default), true
+chart: false
 
 
 ## => Paginate

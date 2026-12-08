@@ -27,3 +27,11 @@
     text-align: right;
   }
 }
+.mobile-toc {
+  ul { padding-left: 1.3rem; }
+  li + li { margin-top: .4rem; }
+  a { color: #314d79; }
+}
+@include media-breakpoint-up(lg) {
+  .mobile-toc { display: none; }
+}

@@ -1,24 +1,20 @@
 .site-tags {
-  .tag-button {
-    @include clickable($text-color-3, $main-color-3, default, default, $text-color-2,$main-color-2, $text-color-2,$main-color-2);
-    & > .tag-button__count {
-      display: inline-block;
-      margin-left: map-get($spacers, 1);
-      font-size: map-get($base, font-size-xs);
-      line-height: 1;
-      vertical-align: top;
-    }
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .6rem 0;
+  margin: 0;
+  list-style: none;
+  button {
+    padding: .35rem .7rem;
+    border: 1px solid #bfc7d5;
+    border-radius: 1rem;
+    background: #f0f3f8;
+    color: #29344d;
+    cursor: pointer;
   }
-  .tag-button-1 {
-    @include clickable($text-color-1, rgba($main-color-1, .4), default, default, $text-color-2,$main-color-2, $text-color-2,$main-color-2);
-  }
-  .tag-button-2 {
-    @include clickable($text-color-1, rgba($main-color-1, .55), default, default, $text-color-2,$main-color-2, $text-color-2,$main-color-2);
-  }
-  .tag-button-3 {
-    @include clickable($text-color-1, rgba($main-color-1, .7), default, default, $text-color-2,$main-color-2, $text-color-2,$main-color-2);
-  }
-  .tag-button-4 {
-    @include clickable($text-color-1, rgba($main-color-1, .9), default, default, $text-color-2,$main-color-2, $text-color-2,$main-color-2);
-  }
+  button:hover { background: #e0e6f0; }
+  button[aria-pressed="true"] { border: 2px solid #17253d; color: #fff; background: #263957; }
+  button[aria-pressed="true"]::before { content: '✓ '; }
+  span { font-size: .8em; }
 }

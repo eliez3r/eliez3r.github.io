@@ -3,3 +3,16 @@
     margin: map-get($spacers, 4) 0;
   }
 }
+.archive-tags, .mobile-toc {
+  margin: 1rem 0;
+  border: 1px solid #c5ccd8;
+  border-radius: .65rem;
+  padding: .6rem .9rem;
+  summary { cursor: pointer; font-weight: 700; }
+}
+.archive-selection {
+  display: flex; align-items: center; gap: 1rem;
+  p { font-weight: 700; }
+  button { padding: .3rem .7rem; border: 1px solid #a8b2c5; border-radius: .5rem; background: #fff; color: #263957; cursor: pointer; }
+}
+.layout--archive [hidden] { display: none; }

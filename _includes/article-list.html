@@ -19,7 +19,7 @@
 <div class="article-list items">
 {%- elsif include.type == 'grid' -%}
   {%- if include.size == 'sm' -%}
-  <div class="article-list grid gird--sm grid--p-3">
+  <div class="article-list grid grid--sm grid--p-3">
   {%- else -%}
   <div class="article-list grid grid--p-3">
   {%- endif -%}
@@ -91,7 +91,7 @@
         {%- endif -%}
       {%- endfor -%}
       {%- if include.group_by == 'year' -%}
-        {%- assign _currentdate = _article.date | date: '%Y' -%}
+        {%- assign _currentdate = _article.date | korean_date: '%Y' -%}
         {%- if _currentdate != _date -%}
           {%- unless forloop.first -%}</ul></section>{%- endunless -%}
           <section><h2 class="article-list__group-header">{{ _currentdate }}</h2><ul class="items">
@@ -99,10 +99,10 @@
         {%- endif -%}
       {%- endif -%}
       {%- include snippets/get-locale-string.html key='ARTICLE_LIST_DATE_FORMAT' -%}
-      <li class="item" itemscope itemtype="http://schema.org/BlogPosting" data-tags="{{ _tags }}">
+      <li class="item" itemscope itemtype="http://schema.org/BlogPosting" data-tags="{{ _tags }}" data-categories="{{ _article.categories | join: ' ' | escape }}">
         <div class="item__content">
           {%- if include.show_info -%}
-            <span class="item__meta">{{ _article.date | date: __return }}</span>
+            <span class="item__meta">{{ _article.date | korean_date: __return }}</span>
           {%- endif -%}
           <a itemprop="headline" class="item__header" href="{{ _article_url }}">{{ _article.title }}</a></div>
       </li>
@@ -140,5 +140,5 @@
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
-
+  {% if include.type == 'brief' and include.group_by == 'year' and _sorted_list.size > 0 %}</ul></section>{% endif %}
 </div>

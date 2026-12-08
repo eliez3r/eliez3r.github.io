@@ -10,6 +10,12 @@ type: article
 
 <div class="layout--article">
   {%- include article/top/custom.html -%}
+  {% if page.aside.toc %}
+    <details class="mobile-toc" hidden>
+      <summary>이 글의 목차</summary>
+      <nav aria-label="이 글의 목차"><ul></ul></nav>
+    </details>
+  {% endif %}
 
   <div class="article__content" itemprop="articleBody">{{ content }}</div>
 

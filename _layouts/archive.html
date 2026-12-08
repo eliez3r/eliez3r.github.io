@@ -1,6 +1,7 @@
 ---
 layout: page
 titles:
+  # @start locale config
   en      : &EN       Archive
   en-GB   : *EN
   en-US   : *EN
@@ -15,11 +16,28 @@ titles:
   zh-HK   : *ZH_HANT
   ko      : &KO       아카이브
   ko-KR   : *KO
+  fr      : &FR       Archives
+  fr-BE   : *FR
+  fr-CA   : *FR
+  fr-CH   : *FR
+  fr-FR   : *FR
+  fr-LU   : *FR
+  tr      : &TR       Arşivdekiler
+  # @end locale config
 ---
 
 <div class="layout--archive js-all">
-  {%- include tags.html -%}
-  <div class="js-result layout--archive__result d-none">
+  <div class="archive-filters" hidden>
+    <details class="archive-tags">
+      <summary>태그 선택</summary>
+      {% include tags.html %}
+    </details>
+    <div class="archive-selection">
+      <p role="status">전체 글 · {{ site.posts.size }}편</p>
+      <button type="button" class="archive-reset" hidden>초기화</button>
+    </div>
+  </div>
+  <div class="js-result layout--archive__result">
     {%- include article-list.html articles=site.posts type='brief' show_info=true reverse=true group_by='year' -%}
   </div>
 </div>

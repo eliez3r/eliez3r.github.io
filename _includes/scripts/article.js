@@ -1,4 +1,20 @@
 (function() {
+  var mobileToc = document.querySelector('.mobile-toc');
+  if (mobileToc) {
+    var list = mobileToc.querySelector('ul');
+    var body = document.querySelector('.layout--article .article__content');
+    body.querySelectorAll(window.TEXT_VARIABLES.site.toc.selectors).forEach(function (heading) {
+      if (!heading.id) return;
+      var link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      list.appendChild(document.createElement('li')).appendChild(link);
+    });
+    mobileToc.hidden = !list.children.length;
+    list.addEventListener('click', function (event) {
+      if (event.target.closest('a')) mobileToc.open = false;
+    });
+  }
   var SOURCES = window.TEXT_VARIABLES.sources;
   window.Lazyload.js(SOURCES.jquery, function() {
     $(function() {
