@@ -1,3 +1,6 @@
-- "_posts/2019-10-16-study-system.Stack Frame.markdown"
-- "_posts/2019-11-15-study-system-plt_got.md"
-- "_posts/2019-11-14-study-arm-pipeline.md"
+- path: "_posts/2019-10-16-study-system.Stack Frame.markdown"
+  label: 함수 호출과 스택 프레임
+- path: "_posts/2019-11-15-study-system-plt_got.md"
+  label: 동적 링킹과 PLT·GOT
+- path: "_posts/2019-11-14-study-arm-pipeline.md"
+  label: ARM 명령어가 실행되는 과정

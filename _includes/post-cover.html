@@ -11,8 +11,16 @@
 <div class="post-cover series-{{ cover_series.icon | default: 'study' }}">
   <div class="main post-cover__inner">
     <div class="post-cover__text">
-      {% if category %}<a class="post-cover__category" href="{{ archive_url }}?category={{ category | url_encode }}">{{ category | escape }}</a>{% endif %}
+      <div class="post-cover__path">
+        {% if category %}<a class="post-cover__category" href="{{ archive_url }}?category={{ category | url_encode }}">{{ category | capitalize | escape }}</a>{% endif %}
+        {% if page.series_navigation %}
+          {% if category %}<span aria-hidden="true">›</span>{% endif %}
+          {% assign series = page.series_navigation %}
+          <a class="post-cover__series" href="{{ archive_url }}?tag={{ series.tag | url_encode }}">{{ series.title | escape }} · {{ series.position }}/{{ series.total }}</a>
+        {% endif %}
+      </div>
       {% include article-header.html article=page semantic=false %}
+      {% if page.excerpt %}<p class="post-cover__summary">{{ page.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape }}</p>{% endif %}
       {% include article-info.html article=page semantic=false %}
     </div>
     <div class="post-cover__art" aria-hidden="true">

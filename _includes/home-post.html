@@ -30,6 +30,7 @@
     <div class="home-post__text">
       <h3>{{ entry.title | escape }}</h3>
       <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | korean_date: '%Y.%m.%d' }}</time>
+      {% if include.featured and entry.excerpt %}<p class="home-post__summary">{{ entry.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape }}</p>{% endif %}
     </div>
   </a>
 </article>

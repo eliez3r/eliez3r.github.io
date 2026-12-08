@@ -1,7 +1,4 @@
 {%- if site.adsense.google.data-ad-client -%}
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.google.data-ad-client }}"
-	crossorigin="anonymous"></script>
-
 	<div class="ad-slot"><ins class="adsbygoogle"
 	style="display:block"
 	data-ad-client="{{ site.adsense.google.data-ad-client }}"
@@ -9,6 +6,16 @@
 	data-ad-format="auto"
 	data-full-width-responsive="false"></ins></div>
 	<script>
-		(adsbygoogle = window.adsbygoogle || []).push({});
+		(function () {
+			var loader = document.createElement('script');
+			loader.async = true;
+			loader.crossOrigin = 'anonymous';
+			if (window.matchMedia('(max-width: 720px)').matches) {
+				loader.dataset.overlays = 'collapsed-bottom';
+			}
+			loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.google.data-ad-client | url_encode }}';
+			document.head.appendChild(loader);
+			(window.adsbygoogle = window.adsbygoogle || []).push({});
+		})();
 	</script>
 {%- endif -%}

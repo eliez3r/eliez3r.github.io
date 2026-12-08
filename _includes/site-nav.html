@@ -10,7 +10,12 @@
     <div class="home-nav__group">
       <a data-nav-category="" href="{{ nav_archive }}"{% if page.layout == 'archive' %} aria-current="page"{% endif %}>아카이브</a>
       <a href="{{ '/about.html' | relative_url }}">소개</a>
-      {% if site.search.provider %}<button class="home-search js-search-toggle" type="button" aria-label="글 검색"><span aria-hidden="true"></span></button>{% endif %}
+      {% if site.search.provider %}
+        <button class="home-search js-search-toggle" type="button" aria-label="글 검색"{% if site.search.provider == 'default' %} aria-keyshortcuts="/ s"{% endif %}>
+          <span aria-hidden="true"></span>
+          {% if site.search.provider == 'default' %}<kbd aria-hidden="true">/</kbd>{% endif %}
+        </button>
+      {% endif %}
     </div>
   </div>
 </nav>

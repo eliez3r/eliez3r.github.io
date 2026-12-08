@@ -46,6 +46,13 @@ def check_home_icons(page):
 def check_navigation(page, base):
     page.goto(base + "/")
     check_home_icons(page)
+    expect(page.locator(".home-search kbd")).to_be_visible()
+    expect(page.locator(".home-series + .home-reading a")).to_have_count(3)
+    expect(page.locator(".home-reading + .home-feed .home-post__summary")).to_have_count(1)
+    if page.locator(".ad-slot").count():
+        loader = page.locator('script[src*="/adsbygoogle.js"]')
+        expect(loader).to_have_count(1)
+        assert loader.get_attribute("data-overlays") is None
     next_page = page.get_by_role("link", name="다음 페이지")
     expect(next_page).to_have_attribute("href", "/page2/")
     loading = []
@@ -82,6 +89,9 @@ def check_navigation(page, base):
     expect(page.locator(".series-progress")).to_contain_text(f"1/{total}")
     page.locator(".article__section-navigator .next a").click()
     expect(page.locator(".series-progress")).to_contain_text(f"2/{total}")
+    series_link = page.locator(".post-cover__series")
+    expect(series_link).to_have_text(f"LOB · 2/{total}")
+    expect(series_link).to_have_attribute("href", page.get_by_role("link", name="시리즈 목록").get_attribute("href"))
     page.get_by_role("link", name="시리즈 목록").click()
     expect(rows).to_have_count(total)
 
@@ -189,8 +199,15 @@ def check_filters(page, base):
 def check_mobile_layout(page, base):
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(base + "/")
+    expect(page.locator(".home-search kbd")).to_be_hidden()
+    expect(page.locator(".home-title-letter").last).to_have_css("animation-name", "none")
+    if page.locator(".ad-slot").count():
+        expect(page.locator('script[src*="/adsbygoogle.js"]')).to_have_attribute("data-overlays", "collapsed-bottom")
     expect(page.locator(".home-post h3").first).to_be_in_viewport(ratio=1)
     expect(page.locator(".home-post time").first).to_be_in_viewport(ratio=1)
+    page.locator(".home-post a").first.click()
+    expect(page.locator(".post-cover__art")).to_be_hidden()
+    expect(page.locator(".post-cover__summary")).to_be_in_viewport(ratio=1)
     page.set_viewport_size({"width": 320, "height": 560})
     page.goto(base + "/archive.html")
     page.locator(".archive-picker-open").click()

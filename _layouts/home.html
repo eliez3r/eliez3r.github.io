@@ -14,7 +14,19 @@ title: 홈
         <img src="{{ '/assets/img/home/workbench.webp' | relative_url }}" width="2172" height="724" alt="" fetchpriority="high">
       </picture>
       <div class="home-intro">
-        <h1>{{ site.author.name }} <span>Hacking Blog</span></h1>
+        <h1 aria-label="{{ site.author.name | escape }} Hacking Blog">
+          {% assign title_lines = site.author.name | append: '|Hacking Blog' | split: '|' %}
+          {% assign letter_index = 0 %}
+          {% for line in title_lines %}
+            <span class="home-title-line" aria-hidden="true">
+              {%- assign letters = line | split: '' -%}
+              {%- for letter in letters -%}
+                <span class="home-title-letter" style="--letter-index: {{ letter_index }}">{{ letter | escape }}</span>
+                {%- assign letter_index = letter_index | plus: 1 -%}
+              {%- endfor -%}
+            </span>
+          {% endfor %}
+        </h1>
         <p>워게임 풀이와 보안 연구 기록</p>
       </div>
       <a class="home-down" href="#series" aria-label="시리즈 둘러보기"><span aria-hidden="true">↓</span></a>
@@ -36,6 +48,17 @@ title: 홈
         {% endfor %}
       </div>
     </section>
+    <section class="home-reading home-inner" aria-labelledby="reading-title">
+      <h2 id="reading-title">시스템 기초 읽기</h2>
+      <ul>
+        {% for reading in site.data.home_reading %}
+          {% assign reading_post = site.posts | where: 'path', reading.path | first %}
+          {% if reading_post %}
+            <li><a href="{{ reading_post.url | relative_url }}">{{ reading.label | escape }} <span aria-hidden="true">↗</span></a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
   {% endif %}
 
   <section class="home-feed" aria-labelledby="recent-title">
@@ -52,19 +75,6 @@ title: 홈
       {% include paginator.html %}
     </div>
   </section>
-  {% if page_number == 1 %}
-    <section class="home-reading home-inner" aria-labelledby="reading-title">
-      <h2 id="reading-title">시스템 기초 읽기</h2>
-      <ol>
-        {% for path in site.data.home_reading %}
-          {% assign reading_post = site.posts | where: 'path', path | first %}
-          {% if reading_post %}
-            <li><a href="{{ reading_post.url | relative_url }}">{{ reading_post.title | escape }} <span aria-hidden="true">↗</span></a></li>
-          {% endif %}
-        {% endfor %}
-      </ol>
-    </section>
-  {% endif %}
   {{ content }}
   <div class="home-inner">{% include adsense.html %}</div>
 </main>
