@@ -73,7 +73,7 @@ def check_home_intro(context, base):
 def check_navigation(page, base):
     page.goto(base + "/")
     check_home_icons(page)
-    expect(page.locator(".home-search kbd")).to_be_visible()
+    expect(page.get_by_role("button", name="글 검색")).to_have_text("")
     expect(page.locator(".home-series + .home-reading a")).to_have_count(3)
     expect(page.locator(".home-reading + .home-feed .home-post__summary")).to_have_count(1)
     if page.locator(".ad-slot").count():
@@ -108,9 +108,13 @@ def check_navigation(page, base):
     rows = page.locator(".archive-series-list li:visible")
     expect(rows.first).to_contain_text("Readme")
     expect(rows.nth(1)).to_contain_text("Level01")
+    expect(rows.first.locator(".series-entry__cover")).to_be_visible()
+    expect(rows.first.locator(".series-entry__body strong")).to_contain_text("BOF")
+    expect(rows.first.locator(".series-entry__excerpt")).to_be_visible()
     total = rows.count()
     page.locator(".archive-reset").click()
     expect(page.locator(".archive-series-list")).to_be_hidden()
+    expect(page.locator(".js-result .series-entry__body:visible")).to_have_count(0)
     page.go_back()
     expect(rows).to_have_count(total)
     rows.first.get_by_role("link").click()
@@ -271,7 +275,6 @@ def check_code_blocks(page, base):
 def check_mobile_layout(page, base):
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(base + "/")
-    expect(page.locator(".home-search kbd")).to_be_hidden()
     expect(page.locator(".home-title-letter").last).to_have_css("animation-name", "none")
     if page.locator(".ad-slot").count():
         expect(page.locator('script[src*="/adsbygoogle.js"]')).to_have_attribute("data-overlays", "collapsed-bottom")

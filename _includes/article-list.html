@@ -104,7 +104,12 @@
           {%- if include.show_info -%}
             <span class="item__meta">{{ _article.date | korean_date: __return }}</span>
           {%- endif -%}
-          <a itemprop="headline" class="item__header" href="{{ _article_url }}">{{ _article.title }}</a></div>
+          {%- if include.series_cards and _article.series_positions -%}
+            {%- include archive-series-entry.html post=_article url=_article_url -%}
+          {%- else -%}
+            <a itemprop="headline" class="item__header" href="{{ _article_url }}">{{ _article.title }}</a>
+          {%- endif -%}
+        </div>
       </li>
 
     {%- elsif include.type == 'grid' -%}

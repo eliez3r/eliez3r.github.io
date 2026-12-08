@@ -1,0 +1,28 @@
+{%- assign entry = include.post -%}
+{%- assign topic = entry.title -%}
+{%- assign chapter = entry.series_navigation.title -%}
+{%- if entry.title contains ' · ' -%}
+  {%- assign prefix = entry.title | split: ' · ' | first -%}
+  {%- assign chapter = prefix | split: '] ' | last -%}
+  {%- assign topic = entry.title | remove_first: prefix | remove_first: ' · ' -%}
+{%- endif -%}
+{%- assign covers = 'workbench,processor,diskette' | split: ',' -%}
+{%- assign position = entry.series_navigation.position | minus: 1 -%}
+{%- assign row_offset = position | divided_by: covers.size -%}
+{%- assign cover_index = position | plus: row_offset | modulo: covers.size -%}
+<a class="item__header series-entry" href="{{ include.url | escape }}" aria-label="{{ entry.title | escape }}">
+  <span class="series-entry__plain" itemprop="headline">{{ entry.title | escape }}</span>
+  <span class="series-entry__cover series-entry__cover--{{ covers[cover_index] }}" aria-hidden="true">
+    <span>{{ chapter | escape }}</span>
+  </span>
+  <span class="series-entry__body">
+    <strong>{{ topic | escape }}</strong>
+    {%- if entry.excerpt -%}
+      <span class="series-entry__excerpt">{{ entry.excerpt | strip_html | normalize_whitespace | truncate: 150 | escape }}</span>
+    {%- endif -%}
+    <span class="series-entry__footer">
+      <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | korean_date: '%Y.%m.%d' }}</time>
+      <span aria-hidden="true">→</span>
+    </span>
+  </span>
+</a>
