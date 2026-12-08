@@ -52,15 +52,22 @@
       try {
         await navigator.clipboard.writeText(source.textContent);
         status.textContent = '복사됨';
+        resetStatus = setTimeout(() => { status.textContent = '복사'; }, 2500);
       } catch {
-        const range = document.createRange();
-        range.selectNodeContents(source);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = '선택됨 · 직접 복사';
+        const field = document.createElement('textarea');
+        field.className = 'article-code__manual-copy';
+        field.readOnly = true;
+        field.setAttribute('aria-label', '직접 복사할 코드 원문');
+        field.value = source.textContent;
+        toolbar.after(field);
+        field.addEventListener('blur', () => {
+          field.remove();
+          status.textContent = '복사';
+        }, { once: true });
+        field.focus();
+        field.select();
+        status.textContent = '직접 복사';
       }
-      resetStatus = setTimeout(() => { status.textContent = '복사'; }, 2500);
     });
   });
 })();

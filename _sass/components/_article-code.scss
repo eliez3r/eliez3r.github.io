@@ -28,6 +28,18 @@
     margin-right: auto;
     overflow-wrap: anywhere;
   }
+  [data-code-copy] {
+    // Keep the adjacent wrap button in place while the feedback text changes.
+    min-width: calc(4em + 26px);
+  }
+  .article-code__manual-copy {
+    display: block;
+    width: 100%;
+    padding: 8px 16px;
+    font: 14px/1.6 map-get($base, font-family-code);
+    color: inherit;
+    background: inherit;
+  }
   button {
     min-height: 32px;
     padding: 3px 9px;
@@ -60,7 +72,7 @@
     background: white;
     border-color: #aaa;
     .article-code__toolbar { color: #202020; background: white; border-color: #aaa; }
-    button { display: none; }
+    button, .article-code__manual-copy { display: none; }
     pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
     pre, pre span { color: #202020; background-color: transparent !important; }
     .rouge-table .gl { display: none; }

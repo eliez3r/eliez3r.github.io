@@ -201,7 +201,7 @@ def check_code_blocks(page, base):
     page.goto(base + "/archive.html")
     page.locator(".js-result a").filter(has_text="cURL").first.click()
     blocks = page.locator("[itemprop=articleBody] .article-code")
-    expect(blocks.filter(has=page.locator(".article-code__language", has_text="Shell")).first).to_be_visible()
+    expect(blocks.locator(".article-code__language").filter(has_text="Shell").first).to_be_visible()
     index = blocks.evaluate_all("""blocks => blocks.findIndex(block => {
       const pre = block.querySelector('pre');
       return pre.scrollWidth > pre.clientWidth + 1;
@@ -222,7 +222,14 @@ def check_code_blocks(page, base):
     block.get_by_role("button", name="코드 복사").click()
     expect(block.get_by_role("status")).to_have_text("복사됨")
     assert page.evaluate("window.copiedCode") == source
+    page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('denied')); }")
+    block.get_by_role("button", name="코드 복사").click()
+    field = block.get_by_role("textbox", name="직접 복사할 코드 원문")
+    expect(field).to_be_focused()
+    assert field.input_value() == source
+    assert field.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
     wrap.click()
+    expect(field).to_have_count(0)
     expect(wrap).to_have_attribute("aria-pressed", "false")
 
 
@@ -273,7 +280,7 @@ def run(directory):
             check_code_blocks(page, base)
             assert not errors, errors
         server.shutdown()
-    print("Pagination, loading state, archive history, series navigation, TOCs and search passed.")
+    print("Pagination, loading state, archive history, series navigation, TOCs, search and code blocks passed.")
 
 
 if __name__ == "__main__":
