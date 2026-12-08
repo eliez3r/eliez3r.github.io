@@ -6,20 +6,8 @@ title: 홈
 {% assign page_number = paginator.page | default: 1 %}
 {% assign recent_posts = paginator.posts | default: site.posts %}
 <main class="home layout--home">
+  {% include site-nav.html surface='home' %}
   <header class="home-masthead{% if page_number > 1 %} home-masthead--compact{% endif %}">
-    <nav class="home-nav home-inner" aria-label="주 메뉴">
-      <div class="home-nav__group">
-        <a class="home-brand" href="{{ '/' | relative_url }}" aria-label="홈">E</a>
-        <a href="{{ archive_path }}?category=write-up">Write-up</a>
-        <a href="{{ archive_path }}?category=study">Study</a>
-      </div>
-      <a class="home-nav__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
-      <div class="home-nav__group">
-        <a href="{{ archive_path }}">아카이브</a>
-        <a href="{{ '/about.html' | relative_url }}">소개</a>
-        {% if site.search.provider %}<button class="home-search js-search-toggle" type="button" aria-label="글 검색"><span aria-hidden="true"></span></button>{% endif %}
-      </div>
-    </nav>
     {% if page_number == 1 %}
       <div class="home-intro">
         <h1>{{ site.author.name }} <span>Hacking Blog</span></h1>
@@ -36,7 +24,7 @@ title: 홈
         {% for series in site.data.home_series %}
           {% assign entries = site.tags[series.tag] %}
           {% if entries.size > 0 %}
-            <a class="series-card" href="{{ archive_path }}?tag={{ series.tag | url_encode }}">
+            <a class="series-card series-{{ series.icon }}" href="{{ archive_path }}?tag={{ series.tag | url_encode }}">
               <img src="{{ '/assets/img/home/' | append: series.icon | append: '.webp' | relative_url }}" width="100" height="100" alt="">
               <strong>{{ series.title }}</strong><span>{{ entries.size }}편</span>
             </a>
@@ -60,6 +48,19 @@ title: 홈
       {% include paginator.html %}
     </div>
   </section>
+  {% if page_number == 1 %}
+    <section class="home-reading home-inner" aria-labelledby="reading-title">
+      <h2 id="reading-title">시스템 기초 읽기</h2>
+      <ol>
+        {% for path in site.data.home_reading %}
+          {% assign reading_post = site.posts | where: 'path', path | first %}
+          {% if reading_post %}
+            <li><a href="{{ reading_post.url | relative_url }}">{{ reading_post.title | escape }} <span aria-hidden="true">↗</span></a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
   {{ content }}
   <div class="home-inner">{% include adsense.html %}</div>
 </main>

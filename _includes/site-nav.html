@@ -1,0 +1,16 @@
+{% assign nav_archive = site.paths.archive | default: '/archive.html' | relative_url %}
+<nav class="site-nav{% if include.surface %} site-nav--{{ include.surface }}{% endif %} d-print-none" aria-label="주 메뉴">
+  <div class="home-nav">
+    <div class="home-nav__group">
+      <a class="home-brand" href="{{ '/' | relative_url }}" aria-label="홈">E</a>
+      <a href="{{ nav_archive }}?category=write-up">Write-up</a>
+      <a href="{{ nav_archive }}?category=study">Study</a>
+    </div>
+    <a class="home-nav__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <div class="home-nav__group">
+      <a href="{{ nav_archive }}">아카이브</a>
+      <a href="{{ '/about.html' | relative_url }}">소개</a>
+      {% if site.search.provider %}<button class="home-search js-search-toggle" type="button" aria-label="글 검색"><span aria-hidden="true"></span></button>{% endif %}
+    </div>
+  </div>
+</nav>

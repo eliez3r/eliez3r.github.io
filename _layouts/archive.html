@@ -28,18 +28,22 @@ titles:
 
 <div class="layout--archive js-all">
   <div class="archive-filters" hidden>
+    <div class="archive-selection">
+      {% for series in site.data.home_series %}
+        <img hidden data-series-tag="{{ series.tag | escape }}" data-series-icon="{{ series.icon }}" data-series-title="{{ series.title | escape }}" src="{{ '/assets/img/home/' | append: series.icon | append: '.webp' | relative_url }}" width="60" height="60" alt="">
+      {% endfor %}
+      <p role="status">전체 글 · {{ site.posts.size }}편</p>
+      <button type="button" class="archive-reset" hidden>초기화</button>
+    </div>
     <details class="archive-tags">
       <summary>태그 선택</summary>
       {% include tags.html %}
     </details>
-    <div class="archive-selection">
-      <p role="status">전체 글 · {{ site.posts.size }}편</p>
-      <button type="button" class="archive-reset" hidden>초기화</button>
-    </div>
   </div>
   <div class="js-result layout--archive__result">
     {%- include article-list.html articles=site.posts type='brief' show_info=true reverse=true group_by='year' -%}
   </div>
+  <div class="article-list archive-series-list" hidden><ol class="items" aria-label="시리즈 읽기 순서"></ol></div>
 </div>
 
 <script>

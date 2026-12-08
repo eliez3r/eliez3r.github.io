@@ -2,40 +2,37 @@
   var SOURCES = window.TEXT_VARIABLES.sources;
   window.Lazyload.js(SOURCES.jquery, function() {
     function toc(options) {
-      var $root = this, $window = $(window), $scrollTarget, $scroller, $tocUl = $('<ul class="toc toc--ellipsis"></ul>'), $tocLi, $headings, $activeLast, $activeCur,
-        selectors = 'h1,h2,h3', container = 'body', scrollTarget = window, scroller = 'html, body', disabled = false,
-        headingsPos, scrolling = false, hasRendered = false, hasInit = false;
+      var $root = this, $window = $(window), $scrollTarget, $tocUl = $('<ul class="toc toc--ellipsis"></ul>'), $tocLi, $headings, $activeLast, $activeCur,
+        selectors = 'h1,h2,h3', container = 'body', scrollTarget = window, disabled = false,
+        headingsPos, hasRendered = false, hasInit = false;
 
       function setOptions(options) {
         var _options = options || {};
         _options.selectors && (selectors = _options.selectors);
         _options.container && (container = _options.container);
         _options.scrollTarget && (scrollTarget = _options.scrollTarget);
-        _options.scroller && (scroller = _options.scroller);
         _options.disabled !== undefined && (disabled = _options.disabled);
         $headings = $(container).find(selectors).filter('[id]');
         $scrollTarget = $(scrollTarget);
-        $scroller = $(scroller);
       }
       function calc() {
         headingsPos = [];
+        var scroller = $scrollTarget[0];
+        var offset = scroller === window ? 0 : scroller.getBoundingClientRect().top;
+        var padding = parseFloat(getComputedStyle(scroller === window ? document.documentElement : scroller).scrollPaddingTop) || 0;
         $headings.each(function() {
-          headingsPos.push(Math.floor($(this).position().top));
+          headingsPos.push(Math.floor(this.getBoundingClientRect().top + $scrollTarget.scrollTop() - offset - padding));
         });
       }
-      function setState(element, disabled) {
+      function setState() {
         var scrollTop = $scrollTarget.scrollTop(), i;
         if (disabled || !headingsPos || headingsPos.length < 1) { return; }
-        if (element) {
-          $activeCur = element;
-        } else {
-          for (i = 0; i < headingsPos.length; i++) {
-            if (scrollTop >= headingsPos[i]) {
-              $activeCur = $tocLi.eq(i);
-            } else {
-              $activeCur || ($activeCur = $tocLi.eq(i));
-              break;
-            }
+        $activeCur = $tocLi.first();
+        for (i = 0; i < headingsPos.length; i++) {
+          if (scrollTop >= headingsPos[i]) {
+            $activeCur = $tocLi.eq(i);
+          } else {
+            break;
           }
         }
         $activeLast && $activeLast.removeClass('active');
@@ -47,25 +44,16 @@
           $headings.each(function() {
             var $this = $(this);
             $tocUl.append($('<li></li>').addClass('toc-' + $this.prop('tagName').toLowerCase())
-              .append($('<a></a>').text($this.text()).attr('href', '#' + $this.prop('id'))));
+              .append($('<a></a>').text($this.text()).attr('href', '#' + encodeURIComponent($this.prop('id')))));
           });
           $tocLi = $tocUl.children('li');
-          $tocUl.on('click', 'a', function(e) {
-            e.preventDefault();
-            var $this = $(this);
-            scrolling = true;
-            setState($this.parent());
-            $scroller.scrollToAnchor($this.attr('href'), 400, function() {
-              scrolling = false;
-            });
-          });
         }
         hasRendered = true;
       }
       function init() {
         var interval, timeout;
         if(!hasInit) {
-          render(); calc(); setState(null, scrolling);
+          render(); calc(); setState();
           // run calc every 100 millisecond
           interval = setInterval(function() {
             calc();
@@ -80,11 +68,11 @@
             }, 3000);
           });
           $scrollTarget.on('scroll', function() {
-            disabled || setState(null, scrolling);
+            if (!disabled) setState();
           });
           $window.on('resize', window.throttle(function() {
             if (!disabled) {
-              render(); calc(); setState(null, scrolling);
+              render(); calc(); setState();
             }
           }, 100));
         }

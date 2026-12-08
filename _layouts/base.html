@@ -14,6 +14,11 @@ layout: none
     {%- include scripts/variables.html -%}
   </head>
   <body>
+    <div class="page-loader d-print-none" role="status" hidden>
+      <span class="page-loader__label">페이지를 불러오는 중입니다.</span>
+      <div class="page-loader__preview" aria-hidden="true"><i></i><b></b><b></b></div>
+    </div>
+    <script>{%- include scripts/navigation.js -%}</script>
     <div class="root" data-is-touch="false">
       {{ content }}
     </div>

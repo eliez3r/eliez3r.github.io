@@ -16,3 +16,11 @@
   button { padding: .3rem .7rem; border: 1px solid #a8b2c5; border-radius: .5rem; background: #fff; color: #263957; cursor: pointer; }
 }
 .layout--archive [hidden] { display: none; }
+.archive-selection--series {
+  padding: .65rem 1rem; border: 1px solid var(--series-wash); border-radius: .8rem;
+  background: linear-gradient(110deg, var(--series-wash), #fff);
+  p { font-size: clamp(1.1rem, 2.8vw, 1.65rem); color: var(--series-ink); }
+  img { flex: 0 0 auto; object-fit: contain; mix-blend-mode: multiply; }
+  .archive-reset { margin-left: auto; }
+}
+.archive-series-list { margin: 1.25rem 0; }

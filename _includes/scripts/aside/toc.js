@@ -20,7 +20,6 @@
       selectors: TOC_SELECTOR,
       container: $articleContent,
       scrollTarget: hasSidebar ? '.js-page-main' : null,
-      scroller: hasSidebar ? '.js-page-main' : null,
       disabled: tocDisabled
     });
 
