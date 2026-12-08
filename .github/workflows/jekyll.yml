@@ -47,6 +47,11 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Test built site navigation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/blog-browser"
+          "$RUNNER_TEMP/blog-browser/bin/pip" install --disable-pip-version-check playwright==1.65.3
+          "$RUNNER_TEMP/blog-browser/bin/python" .github/tests/blog_navigation.py _site
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5

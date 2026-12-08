@@ -13,11 +13,11 @@ type: article
   {% if page.aside.toc %}
     <details class="mobile-toc" hidden>
       <summary>이 글의 목차</summary>
-      <nav aria-label="이 글의 목차"><ul></ul></nav>
+      <nav aria-label="이 글의 목차"></nav>
     </details>
   {% endif %}
 
-  <div class="article__content" itemprop="articleBody">{{ content }}</div>
+  <div class="article__content" itemprop="articleBody">{% if page.collection == 'posts' %}{{ content | article_images: site.data.article_image_sizes, page.lightbox }}{% else %}{{ content }}{% endif %}</div>
 
   {%- if _sharing -%}
     <section class="article__sharing d-print-none">{%- include sharing.html -%}</section>

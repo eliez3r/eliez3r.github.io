@@ -99,7 +99,7 @@
         {%- endif -%}
       {%- endif -%}
       {%- include snippets/get-locale-string.html key='ARTICLE_LIST_DATE_FORMAT' -%}
-      <li class="item" itemscope itemtype="http://schema.org/BlogPosting" data-tags="{{ _tags }}" data-categories="{{ _article.categories | join: ' ' | escape }}">
+      <li class="item" itemscope itemtype="http://schema.org/BlogPosting" data-tags="{{ _tags }}" data-categories="{{ _article.categories | join: ' ' | escape }}"{% if _article.series_positions %} data-series-positions="{{ _article.series_positions | jsonify | escape }}"{% endif %}>
         <div class="item__content">
           {%- if include.show_info -%}
             <span class="item__meta">{{ _article.date | korean_date: __return }}</span>

@@ -33,7 +33,6 @@
         setTimeout(function() {
           useDefaultSearchBox && ($searchInput.val(''), $searchBox.removeClass('not-empty'));
           search.clear && search.clear();
-          window.pageAsideAffix && window.pageAsideAffix.refresh();
         }, 400);
       }
     }

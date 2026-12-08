@@ -9,6 +9,10 @@ title: 홈
   {% include site-nav.html surface='home' %}
   <header class="home-masthead{% if page_number > 1 %} home-masthead--compact{% endif %}">
     {% if page_number == 1 %}
+      <picture class="home-masthead__art">
+        <source media="(max-width: 720px)" srcset="{{ '/assets/img/home/workbench-mobile.webp' | relative_url }}">
+        <img src="{{ '/assets/img/home/workbench.webp' | relative_url }}" width="2172" height="724" alt="" fetchpriority="high">
+      </picture>
       <div class="home-intro">
         <h1>{{ site.author.name }} <span>Hacking Blog</span></h1>
         <p>워게임 풀이와 보안 연구 기록</p>

@@ -22,7 +22,6 @@
 .site-nav-space { height: 56px; flex-shrink: 0; }
 .home-masthead { padding-top: 56px; }
 html, .layout--page--sidebar .page__main { scroll-padding-top: 68px; }
-.page__aside.fixed .toc-aside { padding-top: 68px; }
 @media (max-width: 720px) {
   .site-nav .home-nav { width: calc(100% - 32px); }
   .site-nav.is-descending:not(:focus-within) { transform: translateY(-101%); }

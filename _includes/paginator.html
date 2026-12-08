@@ -35,7 +35,7 @@
         {%- if paginator.previous_page -%}
           {%- include snippets/prepend-baseurl.html path=paginator.previous_page_path -%}
           {%- assign _href = __return -%}
-          <li><a class="button button--secondary button--circle" href="{{ _href }}">
+          <li><a class="button button--secondary button--circle" aria-label="이전 페이지" href="{{ _href }}">
             <i class="fas fa-angle-left"></i>
           </a></li>
         {%- else -%}
@@ -47,7 +47,7 @@
         {%- for page in (1.._length) -%}
           {%- if page == _cur -%}
             <li>
-              <div class="button button--primary button--circle focus"><span>{{ page }}</span></div>
+              <div class="button button--primary button--circle focus" aria-current="page"><span>{{ page }}</span></div>
             </li>
 
           {%- elsif page == 1 -%}
@@ -84,7 +84,7 @@
         {%- if paginator.next_page -%}
           {%- include snippets/prepend-baseurl.html path=paginator.next_page_path -%}
           {%- assign _href = __return -%}
-          <li><a class="button button--secondary button--circle" href="{{ _href }}">
+          <li><a class="button button--secondary button--circle" aria-label="다음 페이지" href="{{ _href }}">
             <i class="fas fa-angle-right"></i>
           </a></li>
         {%- else -%}

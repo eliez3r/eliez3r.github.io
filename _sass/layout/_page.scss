@@ -24,11 +24,6 @@ html,
   color: $text-color;
   .col-aside {
     display: none;
-    & > aside {
-      position: absolute;
-      width: map-get($layout, aside-width);
-      @include overflow(hidden);
-    }
   }
 }
 
@@ -109,10 +104,11 @@ html,
     display: block;
     width: map-get($layout, aside-width);
     & > aside {
-      &.fixed {
-        position: fixed;
-        -webkit-font-smoothing: subpixel-antialiased;
-      }
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
     @include media-breakpoint-down(lg) {
       display: none;

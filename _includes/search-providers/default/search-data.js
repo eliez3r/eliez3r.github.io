@@ -5,6 +5,7 @@ window.TEXT_SEARCH_DATA={
       {%- for _article in _collection.docs -%}
       {%- unless forloop.first -%},{%- endunless -%}
       {'title':{{ _article.title | jsonify }},
+      'tags':{{ _article.tags | jsonify }},'series':{{ _article.series_navigation.title | jsonify }},
       {%- include snippets/prepend-baseurl.html path=_article.url -%}
       {%- assign _url = __return -%}
       'url':{{ _url | jsonify }}}

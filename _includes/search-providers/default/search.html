@@ -1,11 +1,11 @@
-<dialog class="post-search" aria-labelledby="post-search-title" data-index="{{ '/assets/search.js' | relative_url }}">
+<dialog class="post-search" aria-labelledby="post-search-title" data-index="{{ '/assets/search.js' | relative_url }}?v=2">
   <div class="post-search__panel">
     <div class="post-search__heading">
       <h2 id="post-search-title">글 검색</h2>
       <button type="button" class="post-search__close">닫기</button>
     </div>
     <div class="post-search__field">
-      <input type="search" aria-label="글 제목 검색" placeholder="글 제목 검색" autocomplete="off" autofocus>
+      <input type="search" aria-label="제목, 태그, 시리즈 검색" placeholder="제목, 태그, 시리즈 검색" autocomplete="off" autofocus>
       <button type="button" class="post-search__clear" hidden>지우기</button>
     </div>
     <p class="post-search__status" role="status"></p>

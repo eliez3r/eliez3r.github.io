@@ -243,7 +243,9 @@ layout: base
   </div> {%- comment -%} end page__viewport {%- endcomment -%}
 {%- endif -%}
 
-<script>{%- include scripts/lib/modal.js -%}</script>
+{%- if _lightbox == true or site.search.provider and site.search.provider != 'default' -%}
+  <script>{%- include scripts/lib/modal.js -%}</script>
+{%- endif -%}
 {%- if _lightbox == true -%}
   <div class="modal d-print-none js-page-gallery-modal"><div class="gallery"></div></div>
 {%- endif -%}
@@ -251,26 +253,19 @@ layout: base
 </div>
 
 
-<script>
-  {%- include scripts/lib/affix.js -%}
-  {%- include scripts/lib/toc.js -%}
-  {%- if _lightbox == true -%}
+{%- if _lightbox == true -%}
+  <script>
     {%- include scripts/lib/gallery.js -%}
     {%- include scripts/components/lightbox.js -%}
-  {%- endif -%}
-  {%- include scripts/page.js -%}
-</script>
+  </script>
+{%- endif -%}
 
 {%- if page.sidebar -%}
 <script>{%- include scripts/components/sidebar.js -%}</script>
 {%- endif -%}
 
-{%- if page.aside -%}
-<script>
-  /* toc must before affix, since affix need to konw toc' height. */
-  {%- if page.aside.toc -%}{%- include scripts/aside/toc.js -%}{%- endif -%}
-  {%- include scripts/aside/affix.js -%}
-</script>
+{%- if page.aside.toc -%}
+  <script>{%- include scripts/aside/toc.js -%}</script>
 {%- endif -%}
 
 {%- include markdown-enhancements.html -%}

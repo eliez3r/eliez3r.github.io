@@ -22,13 +22,21 @@
       status.textContent = query ? (loading ? '검색 목록을 불러오는 중입니다.' : '검색 목록을 불러올 수 없습니다. 다시 열어 주세요.') : '';
       return;
     }
+    var titles = [], topics = [];
     entries.forEach(function (entry) {
-      if (!entry.title.toLowerCase().includes(query)) return;
+      if (entry.title.toLowerCase().includes(query)) titles.push(entry);
+      else if ((entry.tags || []).concat(entry.series || []).some(function (label) {
+        return label.toLowerCase().includes(query);
+      })) topics.push(entry);
+    });
+    var fragment = document.createDocumentFragment();
+    titles.concat(topics).forEach(function (entry) {
       var link = document.createElement('a');
       link.textContent = entry.title;
       link.href = entry.url;
-      results.appendChild(document.createElement('li')).appendChild(link);
+      fragment.appendChild(document.createElement('li')).appendChild(link);
     });
+    results.appendChild(fragment);
     var count = results.children.length;
     status.textContent = count ? '검색 결과 ' + count + '편' : '검색 결과가 없습니다.';
     select(0);

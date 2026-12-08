@@ -80,7 +80,7 @@ chart: false
 ## => Paginate
 ##############################
 paginate: 8
-paginate_path: /page:num # don't change this unless for special need
+paginate_path: /page:num/
 
 
 ## => Sources
@@ -171,8 +171,7 @@ analytics:
 
   ## Google Analytics
   google:
-    tracking_id: UA-133503906-1 # Google Analytics id for the site
-    anonymize_ip: false # Anonymize IP tracking for Analytics
+    tracking_id: G-JWG0WWBRLP
 
   ## Naver Analytic
   naver:

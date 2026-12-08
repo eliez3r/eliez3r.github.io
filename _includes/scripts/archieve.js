@@ -11,7 +11,15 @@
   var seriesResult = archive.querySelector('.archive-series-list');
   var seriesList = seriesResult.querySelector('ol');
   var years = Array.from(sections, function (section) {
-    return { section: section, list: section.querySelector('ul'), rows: Array.from(section.querySelectorAll('[data-tags]')) };
+    var rows = Array.from(section.querySelectorAll('[data-tags]'), function (item) {
+      return {
+        item: item,
+        tags: item.dataset.tags.split(',').map(function (tag) { return decodeURIComponent(tag.replace(/\+/g, ' ')); }),
+        categories: item.dataset.categories.split(' '),
+        positions: JSON.parse(item.dataset.seriesPositions || '{}')
+      };
+    });
+    return { section: section, list: section.querySelector('ul'), rows: rows };
   });
   var mobile = window.matchMedia('(max-width: 767px)');
   var categories = [{% for category in site.categories %}{{ category[0] | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}];
@@ -31,27 +39,21 @@
     selection.className = 'archive-selection' + (badge ? ' archive-selection--series series-' + badge.dataset.seriesIcon : '');
     years.forEach(function (year) {
       var visible = 0;
-      year.rows.forEach(function (item) {
+      year.rows.forEach(function (row) {
+        var item = row.item;
         if (!badge && !seriesResult.hidden) year.list.appendChild(item);
-        var tags = item.dataset.tags.split(',').map(function (value) { return decodeURIComponent(value.replace(/\+/g, ' ')); });
-        item.hidden = tag ? !tags.includes(tag) : Boolean(category && !item.dataset.categories.split(' ').includes(category));
+        item.hidden = tag ? !row.tags.includes(tag) : Boolean(category && !row.categories.includes(category));
         if (!item.hidden) {
           visible++;
-          if (badge) matches.push(item);
+          if (badge) matches.push(row);
         }
       });
       year.section.hidden = Boolean(badge) || visible === 0;
       count += visible;
     });
-    // Chronological rows are newest first. Start with the oldest and sort numbered levels numerically.
-    function level(item) {
-      var title = item.querySelector('a').textContent;
-      var number = /level\s*(\d+)/i.exec(title);
-      return number ? Number(number[1]) : /readme/i.test(title) ? -1 : Number.MAX_SAFE_INTEGER;
-    }
     if (badge) {
-      matches.reverse().sort(function (a, b) { return level(a) - level(b); });
-      matches.forEach(function (item) { seriesList.appendChild(item); });
+      matches.sort(function (a, b) { return a.positions[tag] - b.positions[tag]; });
+      matches.forEach(function (row) { seriesList.appendChild(row.item); });
     }
     archive.querySelector('.js-result').hidden = Boolean(badge);
     seriesResult.hidden = !badge;

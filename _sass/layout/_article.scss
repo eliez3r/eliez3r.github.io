@@ -6,6 +6,7 @@
   margin: map-get($spacers, 4) 0 map-get($spacers, 3) 0;
   word-wrap: break-word;
   @include split-line(top, 4px);
+  .series-progress { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
   & > .previous, & > .next {
     width: 50%;
     & > span {

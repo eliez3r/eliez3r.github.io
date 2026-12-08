@@ -55,6 +55,7 @@
     }
   }
   img:not(.emoji) {
+    &[width][height] { height: auto; }
     max-width: 100%;
     vertical-align: middle;
   }
